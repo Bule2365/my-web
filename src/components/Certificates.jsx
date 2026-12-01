@@ -127,15 +127,17 @@ export default function Certificates() {
             </div>
 
             <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setShowAll((prev) => !prev)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-border-hover hover:text-text"
-              >
-                {showAll ? 'Ringkas' : `Lihat semua (${sortedCertificates.length})`}
-              </button>
+              {filtered.length > 3 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-border-hover hover:text-text"
+                >
+                  {showAll ? 'Ringkas' : `Lihat semua (${counts[activeFilter]})`}
+                </button>
+              )}
               <p className="text-sm text-text-tertiary" aria-live="polite">
-                Menampilkan {displayed.length} dari {sortedCertificates.length} sertifikat
+                Menampilkan {displayed.length} dari {filtered.length} sertifikat
               </p>
             </div>
           </div>

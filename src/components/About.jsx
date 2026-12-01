@@ -32,7 +32,6 @@ export default function About() {
                 dulu, baru tulis kode.
               </p>
                 <p className="mt-4 text-base text-text-secondary">
-                  Mencari magang atau junior, hybrid di Jakarta Selatan, Depok, dan sekitarnya.
                   Saat ini saya aktif mengembangkan sistem web berbasis Laravel dan JavaScript,
                   sambil magang sebagai Full Stack Developer dan memperdalam pengujian E2E serta
                   desain skema basis data.

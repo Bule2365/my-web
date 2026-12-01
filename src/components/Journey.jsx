@@ -39,7 +39,7 @@ function TimelineItem({ icon, title, subtitle, period, points, link }) {
         {link && (
           <a
             href={link.href}
-            className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+            className="mt-4 inline-flex min-h-11 items-center gap-1 text-xs font-medium text-accent hover:underline"
           >
             {link.label}
             <Icon name="arrow-right" size={12} />

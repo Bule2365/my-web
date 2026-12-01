@@ -3,6 +3,7 @@ import { m, useReducedMotion } from "framer-motion";
 import CTAButton from "./CTAButton";
 import Icon from "./Icon";
 import { assetUrl } from "../utils/assetUrl";
+import { contactInfo } from "../data";
 
 const ease = [0.25, 0.46, 0.45, 0.94];
 
@@ -69,6 +70,13 @@ export default function Hero() {
             >
               Magang membangun platform turnamen tenis: 51 tabel PostgreSQL dan 40+ halaman untuk
               pemain, wasit, dan admin.
+            </m.p>
+
+            <m.p
+              variants={fadeUp}
+              className="mt-4 text-sm text-text-tertiary"
+            >
+              {contactInfo.target}
             </m.p>
 
             <m.div variants={fadeUp} className="mt-6 flex flex-wrap gap-2">

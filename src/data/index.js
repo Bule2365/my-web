@@ -38,7 +38,7 @@ const projects = [
     title: 'Intelligent Search & Recommendation Engine',
     desc: 'Search engine dan recommendation system e-commerce hybrid yang menggabungkan BM25, semantic search, dan collaborative filtering.',
     details: [
-      'BM25 search atasi vocabulary mismatch',
+      'Hybrid search mengatasi vocabulary mismatch',
       'Cold start fallback tanpa error atau hasil kosong',
       '4 metode pencarian: keyword, BM25, semantic, dan hybrid',
     ],

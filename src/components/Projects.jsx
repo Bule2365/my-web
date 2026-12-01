@@ -63,7 +63,7 @@ export default function Projects() {
                   <div className="grid lg:grid-cols-2">
                     {gallery.length > 0 ? (
                       <div
-                        className={`relative aspect-video overflow-hidden border-b border-border bg-surface-2 lg:aspect-auto lg:min-h-full ${
+                        className={`relative aspect-[16/9] overflow-hidden border-b border-border bg-surface-2 lg:aspect-[16/9] lg:self-center ${
                           reversed ? 'lg:order-2 lg:border-b-0 lg:border-l' : 'lg:border-b-0 lg:border-r'
                         }`}
                       >

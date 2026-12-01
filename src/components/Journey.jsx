@@ -3,7 +3,7 @@ import ScrollReveal from './ScrollReveal';
 import Icon from './Icon';
 import { education, experience } from '../data';
 
-function TimelineItem({ icon, title, subtitle, period, points }) {
+function TimelineItem({ icon, title, subtitle, period, points, link }) {
   return (
     <li className="relative pl-12">
       <span
@@ -12,7 +12,7 @@ function TimelineItem({ icon, title, subtitle, period, points }) {
       >
         <Icon name={icon} size={17} />
       </span>
-      <div className="rounded-xl border border-border bg-surface/70 p-5">
+      <div className="rounded-lg border border-border bg-surface/70 p-5">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h4 className="font-semibold text-text">{title}</h4>
@@ -36,6 +36,15 @@ function TimelineItem({ icon, title, subtitle, period, points }) {
             ))}
           </ul>
         ) : null}
+        {link && (
+          <a
+            href={link.href}
+            className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+          >
+            {link.label}
+            <Icon name="arrow-right" size={12} />
+          </a>
+        )}
       </div>
     </li>
   );
@@ -47,9 +56,6 @@ export default function Journey() {
       <div className="container">
         <ScrollReveal>
           <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Perjalanan
-            </p>
             <h2 className="section__title">Pendidikan &amp; Pengalaman</h2>
             <p className="section__subtitle">
               Latar belakang akademik dan pengalaman kerja yang membentuk cara saya membangun
@@ -60,11 +66,6 @@ export default function Journey() {
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <ScrollReveal>
-              <h3 className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-text-tertiary">
-                <Icon name="graduation-cap" size={17} className="text-accent" /> Pendidikan
-              </h3>
-            </ScrollReveal>
             <ScrollReveal>
               <ol className="relative flex flex-col gap-6 before:absolute before:bottom-0 before:left-[18px] before:top-0 before:w-px before:bg-border">
                 {education.map((item) => (
@@ -82,11 +83,6 @@ export default function Journey() {
 
           <div>
             <ScrollReveal>
-              <h3 className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-text-tertiary">
-                <Icon name="briefcase" size={17} className="text-accent" /> Pengalaman
-              </h3>
-            </ScrollReveal>
-            <ScrollReveal>
               <ol className="relative flex flex-col gap-6 before:absolute before:bottom-0 before:left-[18px] before:top-0 before:w-px before:bg-border">
                 {experience.map((item) => (
                   <TimelineItem
@@ -96,6 +92,7 @@ export default function Journey() {
                     subtitle={item.role}
                     period={item.period}
                     points={item.points}
+                    link={item.studiKasus}
                   />
                 ))}
               </ol>

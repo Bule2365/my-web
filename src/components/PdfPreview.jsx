@@ -10,9 +10,9 @@ export default function PdfPreview({ certificate, onClose }) {
       onClose={onClose}
       label={`Pratinjau sertifikat ${certificate.title}`}
       panelClassName="max-w-4xl"
-      backdropClassName="bg-black/85 backdrop-blur-sm"
+      backdropClassName="bg-black/85"
     >
-      <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl">
+        <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-2xl">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4">
           <div className="min-w-0">
             <h3 className="truncate text-base font-semibold text-text">{certificate.title}</h3>

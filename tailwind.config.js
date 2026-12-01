@@ -21,8 +21,6 @@ export default {
           'solid-hover': 'var(--color-accent-solid-hover)',
           subtle: 'var(--color-accent-subtle)',
           border: 'var(--color-accent-border)',
-          2: 'rgb(var(--color-accent-2-rgb) / <alpha-value>)',
-          3: 'rgb(var(--color-accent-3-rgb) / <alpha-value>)',
         },
       },
       fontFamily: {

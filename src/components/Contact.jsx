@@ -4,7 +4,7 @@ import CTAButton from './CTAButton';
 import Icon from './Icon';
 import { contactInfo } from '../data';
 
-const mailto = `mailto:${contactInfo.email}?subject=Ajakan%20Kerjasama%20Backend%20Development&body=Halo%20Daffa%2C%0A%0ASaya%20tertarik%20untuk%20berdiskusi%20mengenai%20peluang%20kerja%20sama%20backend%20development.%0A%0AMohon%20informasinya%20lebih%20lanjut.%0A%0ATerima%20kasih.%0A%0ASalam%2C%0A%5BNama%20Pengirim%5D`;
+const mailto = `mailto:${contactInfo.email}?subject=Ajakan%20Kerjasama%20Pengembangan%20Web%20Full%20Stack&body=Halo%20Daffa%2C%0A%0ASaya%20tertarik%20untuk%20berdiskusi%20mengenai%20peluang%20kerja%20sama%20pengembangan%20web%20full%20stack.%0A%0AMohon%20informasinya%20lebih%20lanjut.%0A%0ATerima%20kasih.%0A%0ASalam%2C%0A%5BNama%20Pengirim%5D`;
 
 function displayUrl(url) {
   return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -88,9 +88,6 @@ export default function Contact() {
       <div className="container">
         <ScrollReveal>
           <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Kontak
-            </p>
             <h2 className="section__title">Hubungi Saya</h2>
             <p className="section__subtitle">
               Tertarik berkolaborasi? Pilih kanal yang paling nyaman untuk Anda.
@@ -104,7 +101,7 @@ export default function Contact() {
               {items.map((item) => {
                 const content = (
                   <>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-subtle text-accent">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-accent-subtle text-accent">
                       <Icon name={item.icon} size={19} />
                     </span>
                     <span className="min-w-0">
@@ -125,7 +122,7 @@ export default function Contact() {
                     {...(item.external
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    className="flex items-start gap-4 rounded-xl transition-colors hover:text-accent"
+                    className="flex items-start gap-4 rounded-lg transition-colors hover:text-accent"
                   >
                     {content}
                   </a>
@@ -137,11 +134,11 @@ export default function Contact() {
               })}
             </div>
 
-            <div className="flex flex-col justify-center rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <div className="flex flex-col justify-center rounded-lg border border-border bg-surface p-6 sm:p-8">
               <h3 className="text-xl font-semibold text-text">Siap untuk Kolaborasi?</h3>
               <p className="mt-3 max-w-[440px] text-text-secondary">
                 Saya selalu terbuka untuk proyek baru, ide segar, dan kesempatan belajar. Jika
-                Anda mencari backend developer yang serius dan detail-oriented, mari bicara.
+                Anda mencari developer web full stack yang serius dan detail-oriented, mari bicara.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
@@ -161,7 +158,7 @@ export default function Contact() {
                   href={contactInfo.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-emerald-600/30 px-5 py-3 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:text-emerald-400"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent-border px-5 py-3 text-sm font-medium text-accent transition-colors hover:bg-accent-subtle"
                 >
                   <Icon name="whatsapp" size={17} /> WhatsApp
                 </a>

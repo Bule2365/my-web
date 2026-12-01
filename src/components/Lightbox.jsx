@@ -36,7 +36,7 @@ export default function Lightbox({ images, index, onClose, onNext, onPrev }) {
       onClose={onClose}
       label="Galeri gambar proyek"
       panelClassName="max-w-5xl"
-      backdropClassName="bg-black/90 backdrop-blur-sm"
+      backdropClassName="bg-black/90"
     >
       <div className="relative">
         <div className="mb-3 flex items-center justify-between gap-3">

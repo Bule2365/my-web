@@ -6,25 +6,25 @@ import Icon from "./Icon";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 
 const navLinks = [
-  { href: "#tentang", label: "Tentang" },
-  { href: "#perjalanan", label: "Perjalanan" },
-  { href: "#keahlian", label: "Keahlian" },
+  { href: "#studi-kasus", label: "Studi Kasus" },
   { href: "#proyek", label: "Proyek" },
-  { href: "#sertifikat", label: "Sertifikat" },
+  { href: "#keahlian", label: "Keahlian" },
+  { href: "#tentang", label: "Tentang" },
+  { href: "#kontak", label: "Kontak" },
   {
     href: assetUrl("documents/cv-daffa-v8.pdf"),
     label: "CV",
     isExternal: true,
   },
-  { href: "#kontak", label: "Kontak" },
 ];
 
 const SECTION_IDS = [
   "hero",
+  "studi-kasus",
+  "proyek",
+  "keahlian",
   "tentang",
   "perjalanan",
-  "keahlian",
-  "proyek",
   "sertifikat",
   "kontak",
 ];
@@ -218,7 +218,7 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-border bg-bg/85 backdrop-blur-md"
+            ? "border-b border-border bg-bg/85"
             : "bg-transparent"
         }`}
       >
@@ -321,7 +321,7 @@ export default function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeInOut" }}
-            className="fixed inset-y-0 right-0 z-[60] flex w-72 max-w-[85vw] flex-col gap-2 border-l border-border bg-bg/95 p-6 pt-20 backdrop-blur-lg md:hidden"
+            className="fixed inset-y-0 right-0 z-[60] flex w-72 max-w-[85vw] flex-col gap-2 border-l border-border bg-bg/95 p-6 pt-20 md:hidden"
           >
             <button
               type="button"

@@ -21,7 +21,7 @@ export default function ScrollReveal({ children, className = '', itemClassName =
     visible: {
       opacity: 1,
       y: 0,
-      transition: reduceMotion ? { duration: 0 } : { duration: 0.6, ease: EASE },
+      transition: reduceMotion ? { duration: 0 } : { duration: 0.3, ease: EASE },
     },
   };
 

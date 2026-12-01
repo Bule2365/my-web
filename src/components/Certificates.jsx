@@ -5,14 +5,14 @@ import Icon from './Icon';
 import PdfPreview from './PdfPreview';
 import { certificates } from '../data';
 
-const filters = ['all', 'ai', 'productivity', 'security', 'microsoft'];
+const filters = ['all', 'ai', 'productivity', 'security', 'office'];
 
 const filterLabels = {
   all: 'Semua',
   ai: 'AI',
   productivity: 'Productivity',
   security: 'Security',
-  microsoft: 'Microsoft',
+  office: 'Office',
 };
 
 const MONTHS = [
@@ -46,12 +46,22 @@ const sortedCertificates = [...certificates].sort((a, b) => {
 
 export default function Certificates() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [showAll, setShowAll] = useState(false);
   const [previewCertificate, setPreviewCertificate] = useState(null);
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 768);
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const filtered =
     activeFilter === 'all'
       ? sortedCertificates
       : sortedCertificates.filter((certificate) => certificate.category === activeFilter);
+
+  const displayed = showAll ? filtered : filtered.slice(0, 3);
 
   const counts = filters.reduce((accumulator, filter) => {
     accumulator[filter] =
@@ -61,6 +71,17 @@ export default function Certificates() {
     return accumulator;
   }, {});
 
+  const openPreview = useCallback(
+    (certificate) => {
+      if (isMobile) {
+        window.open(certificate.file, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      setPreviewCertificate(certificate);
+    },
+    [isMobile],
+  );
+
   const closePreview = useCallback(() => setPreviewCertificate(null), []);
 
   return (
@@ -68,9 +89,6 @@ export default function Certificates() {
       <div className="container">
         <ScrollReveal>
           <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              {String(certificates.length).padStart(2, '0')} Kredensial
-            </p>
             <h2 className="section__title">Sertifikat</h2>
             <p className="section__subtitle">
               Bukti kompetensi dan pembelajaran berkelanjutan — terbaru lebih dulu.
@@ -108,25 +126,34 @@ export default function Certificates() {
               })}
             </div>
 
-            <p className="text-sm text-text-tertiary" aria-live="polite">
-              Menampilkan {filtered.length} dari {sortedCertificates.length} sertifikat
-            </p>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-border-hover hover:text-text"
+              >
+                {showAll ? 'Ringkas' : `Lihat semua (${sortedCertificates.length})`}
+              </button>
+              <p className="text-sm text-text-tertiary" aria-live="polite">
+                Menampilkan {displayed.length} dari {sortedCertificates.length} sertifikat
+              </p>
+            </div>
           </div>
         </ScrollReveal>
 
         <ScrollReveal>
           {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-border bg-surface py-12 text-center text-text-secondary">
+            <div className="rounded-lg border border-border bg-surface py-12 text-center text-text-secondary">
               <p>Tidak ada sertifikat pada kategori ini.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((certificate) => {
+              {displayed.map((certificate) => {
                 const dateLabel = formatDate(certificate.date);
                 return (
                   <article
                     key={certificate.id}
-                    className="flex h-full flex-col rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-border-hover"
+                    className="flex h-full flex-col rounded-lg border border-border bg-surface p-5 transition-colors hover:border-border-hover"
                   >
                     <div className="mb-4 flex items-start justify-between gap-3">
                       <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-subtle text-accent">
@@ -140,6 +167,12 @@ export default function Certificates() {
                     <h3 className="text-base font-semibold leading-snug text-text">
                       {certificate.title}
                     </h3>
+
+                    {certificate.note && (
+                      <p className="mt-1 text-xs text-text-secondary italic">
+                        {certificate.note}
+                      </p>
+                    )}
 
                     <div className="mt-2 flex items-center gap-2 text-sm text-text-secondary">
                       <Icon name="building" size={14} className="text-text-tertiary" />
@@ -158,7 +191,7 @@ export default function Certificates() {
                     <div className="mt-auto flex flex-wrap gap-2 pt-5">
                       <button
                         type="button"
-                        onClick={() => setPreviewCertificate(certificate)}
+                        onClick={() => openPreview(certificate)}
                         className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-accent-border px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent-subtle"
                       >
                         <Icon name="eye" size={14} />

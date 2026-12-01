@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { LazyMotion, domAnimation } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import CaseStudy from './components/CaseStudy';
 import About from './components/About';
 import Journey from './components/Journey';
 import Skills from './components/Skills';
@@ -47,10 +48,11 @@ export default function App() {
         <Navbar />
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
+          <CaseStudy />
+          <Projects />
+          <Skills />
           <About />
           <Journey />
-          <Skills />
-          <Projects />
           <Certificates />
           <Contact />
         </main>

@@ -45,9 +45,6 @@ export default function Projects() {
       <div className="container">
         <ScrollReveal>
           <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Proyek
-            </p>
             <h2 className="section__title">Proyek Unggulan</h2>
             <p className="section__subtitle">
               Proyek nyata yang menunjukkan kemampuan teknis dan cara saya menyelesaikan masalah.
@@ -62,27 +59,28 @@ export default function Projects() {
 
             return (
               <ScrollReveal key={project.id}>
-                <article className="group overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-hover">
+                <article className="group overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-border-hover">
                   <div className="grid lg:grid-cols-2">
-                    <div
-                      className={`relative aspect-video overflow-hidden border-b border-border bg-surface-2 lg:aspect-auto lg:min-h-full ${
-                        reversed ? 'lg:order-2 lg:border-b-0 lg:border-l' : 'lg:border-b-0 lg:border-r'
-                      }`}
-                    >
-                      <img
-                        src={gallery[0]?.src}
-                        alt={`${project.title} — tampilan utama`}
-                        width="960"
-                        height="540"
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-                        <Icon name="images" size={13} />
-                        {gallery.length} screenshot
-                      </span>
-                    </div>
-
+                    {gallery.length > 0 ? (
+                      <div
+                        className={`relative aspect-video overflow-hidden border-b border-border bg-surface-2 lg:aspect-auto lg:min-h-full ${
+                          reversed ? 'lg:order-2 lg:border-b-0 lg:border-l' : 'lg:border-b-0 lg:border-r'
+                        }`}
+                      >
+                        <img
+                          src={gallery[0]?.src}
+                          alt={`${project.title} — tampilan utama`}
+                          width="960"
+                          height="540"
+                          loading="lazy"
+                          className="h-full w-full object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white">
+                          <Icon name="images" size={13} />
+                          {gallery.length} screenshot
+                        </span>
+                      </div>
+                    ) : null}
                     <div className="flex flex-col justify-center p-6 sm:p-8">
                       <div className="flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
@@ -97,12 +95,14 @@ export default function Projects() {
                         {project.desc}
                       </p>
 
-                      <div className="mt-5 inline-flex w-fit items-baseline gap-2 rounded-xl border border-accent-border bg-accent-subtle px-4 py-2.5">
-                        <span className="text-xl font-bold text-gradient sm:text-2xl">
+                      {project.metric && (
+                        <div className="mt-5 inline-flex w-fit items-baseline gap-2 rounded-lg border border-accent-border bg-accent-subtle px-4 py-2.5">
+                        <span className="text-xl font-bold sm:text-2xl">
                           {project.metric.value}
                         </span>
-                        <span className="text-xs text-text-secondary">{project.metric.label}</span>
-                      </div>
+                          <span className="text-xs text-text-secondary">{project.metric.label}</span>
+                        </div>
+                      )}
 
                       <ul className="mt-5 flex flex-col gap-2">
                         {project.details.map((detail) => (
@@ -114,25 +114,29 @@ export default function Projects() {
                       </ul>
 
                       <div className="mt-6 flex flex-wrap gap-2">
-                        <button
-                          type="button"
-                          onClick={() => openLightbox(project.id)}
-                          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-surface-2 px-4 py-2 text-sm font-medium text-text transition-colors hover:border-border-hover"
-                        >
-                          <Icon name="images" size={16} />
-                          Lihat Galeri
-                          <span className="text-text-tertiary">({gallery.length})</span>
-                        </button>
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent-border px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent-subtle"
-                        >
-                          <Icon name="github" size={16} />
-                          GitHub
-                          <Icon name="external-link" size={14} />
-                        </a>
+                        {gallery.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => openLightbox(project.id)}
+                            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-surface-2 px-4 py-2 text-sm font-medium text-text transition-colors hover:border-border-hover"
+                          >
+                            <Icon name="images" size={16} />
+                            Lihat Galeri
+                            <span className="text-text-tertiary">({gallery.length})</span>
+                          </button>
+                        )}
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent-border px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent-subtle"
+                          >
+                            <Icon name="github" size={16} />
+                            GitHub
+                            <Icon name="external-link" size={14} />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>

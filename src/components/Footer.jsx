@@ -7,7 +7,7 @@ const socials = [
   { href: contactInfo.linkedin, label: 'LinkedIn Daffa', icon: 'linkedin' },
   { href: contactInfo.whatsapp, label: 'WhatsApp Daffa', icon: 'whatsapp' },
   {
-    href: `mailto:${contactInfo.email}?subject=Ajakan%20Kerjasama%20Backend%20Development`,
+    href: `mailto:${contactInfo.email}?subject=Ajakan%20Kerjasama%20Pengembangan%20Web%20Full%20Stack`,
     label: 'Email Daffa',
     icon: 'mail',
   },
@@ -22,8 +22,7 @@ export default function Footer() {
             Daffa Aria
           </a>
           <p className="max-w-md text-sm text-text-secondary">
-            Junior Backend Developer — membangun API yang cepat, sistem yang stabil, dan solusi
-            yang menyelesaikan masalah nyata.
+            Junior Full Stack Developer | Laravel & JavaScript — membangun aplikasi web dari antarmuka hingga basis data.
           </p>
           <div className="flex gap-3">
             {socials.map((social) => (

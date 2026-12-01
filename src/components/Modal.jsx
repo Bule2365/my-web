@@ -16,7 +16,7 @@ export default function Modal({
   onClose,
   label,
   panelClassName = '',
-  backdropClassName = 'bg-black/85 backdrop-blur-sm',
+  backdropClassName = 'bg-black/85',
 }) {
   const panelRef = useRef(null);
   const previouslyFocused = useRef(null);

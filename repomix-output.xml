@@ -80,6 +80,7 @@ src/
   components/
     About.jsx
     BackToTop.jsx
+    CaseStudy.jsx
     Certificates.jsx
     Contact.jsx
     CTAButton.jsx
@@ -105,6 +106,7 @@ src/
   index.css
   main.jsx
   theme.jsx
+AGENTS.md
 index.html
 package.json
 postcss.config.js
@@ -147,6 +149,87 @@ google-site-verification: google3935b0c3f9d63e31.html
     <priority>1.0</priority>
   </url>
 </urlset>
+</file>
+
+<file path="src/components/CaseStudy.jsx">
+import React from 'react';
+import ScrollReveal from './ScrollReveal';
+import Icon from './Icon';
+import { caseStudies } from '../data';
+
+const blocks = [
+  {
+    key: 'problem',
+    label: 'Masalah',
+    icon: 'shield',
+  },
+  {
+    key: 'role',
+    label: 'Peran',
+    icon: 'briefcase',
+  },
+  {
+    key: 'decision',
+    label: 'Keputusan',
+    icon: 'cpu',
+  },
+  {
+    key: 'result',
+    label: 'Hasil kerja',
+    icon: 'database',
+  },
+];
+
+export default function CaseStudy() {
+  const cs = caseStudies[0];
+
+  return (
+    <section className="section section-tint" id="studi-kasus">
+      <div className="container">
+        <ScrollReveal>
+          <div className="section__header">
+            <h2 className="section__title">{cs.title}</h2>
+            <p className="section__subtitle">
+              Magang membangun platform turnamen tenis: 51 tabel PostgreSQL dan 40+ halaman untuk
+              pemain, wasit, dan admin.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+          {blocks.map((block) => {
+            const isList = block.key === 'decision' || block.key === 'result';
+            const value = cs[block.key];
+            return (
+              <ScrollReveal key={block.key}>
+                <div className="rounded-lg border border-accent-border bg-surface p-6">
+                  <div className="mb-4 flex items-center gap-2">
+                    <Icon name={block.icon} size={18} className="text-accent" />
+                    <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-text-tertiary">
+                      {block.label}
+                    </h3>
+                  </div>
+                  {isList ? (
+                    <ul className="flex flex-col gap-2 text-sm text-text-secondary">
+                      {value.map((item, index) => (
+                        <li key={index} className="relative pl-4 leading-relaxed">
+                          <span className="absolute left-0 top-2 h-1 w-1 rounded-full bg-accent" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-text-secondary leading-relaxed">{value}</p>
+                  )}
+                </div>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
 </file>
 
 <file path="src/components/Icon.jsx">
@@ -363,453 +446,6 @@ export default function Icon({
 }
 </file>
 
-<file path="src/components/Journey.jsx">
-import React from 'react';
-import ScrollReveal from './ScrollReveal';
-import Icon from './Icon';
-import { education, experience } from '../data';
-
-function TimelineItem({ icon, title, subtitle, period, points }) {
-  return (
-    <li className="relative pl-12">
-      <span
-        className="absolute left-0 top-1 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-2 text-accent"
-        aria-hidden="true"
-      >
-        <Icon name={icon} size={17} />
-      </span>
-      <div className="rounded-xl border border-border bg-surface/70 p-5">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h4 className="font-semibold text-text">{title}</h4>
-            <p className="mt-0.5 text-sm text-text-secondary">{subtitle}</p>
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs text-text-tertiary">
-            <Icon name="calendar" size={12} />
-            {period}
-          </span>
-        </div>
-        {points?.length ? (
-          <ul className="mt-4 flex flex-col gap-2">
-            {points.map((point) => (
-              <li
-                key={point}
-                className="relative pl-4 text-sm leading-relaxed text-text-secondary"
-              >
-                <span className="absolute left-0 top-2 h-1 w-1 rounded-full bg-accent" />
-                {point}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-    </li>
-  );
-}
-
-export default function Journey() {
-  return (
-    <section className="section section-tint" id="perjalanan">
-      <div className="container">
-        <ScrollReveal>
-          <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Perjalanan
-            </p>
-            <h2 className="section__title">Pendidikan &amp; Pengalaman</h2>
-            <p className="section__subtitle">
-              Latar belakang akademik dan pengalaman kerja yang membentuk cara saya membangun
-              perangkat lunak.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <ScrollReveal>
-              <h3 className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-text-tertiary">
-                <Icon name="graduation-cap" size={17} className="text-accent" /> Pendidikan
-              </h3>
-            </ScrollReveal>
-            <ScrollReveal>
-              <ol className="relative flex flex-col gap-6 before:absolute before:bottom-0 before:left-[18px] before:top-0 before:w-px before:bg-border">
-                {education.map((item) => (
-                  <TimelineItem
-                    key={item.institution}
-                    icon="graduation-cap"
-                    title={item.institution}
-                    subtitle={item.degree + (item.note ? ` — ${item.note}` : '')}
-                    period={item.period}
-                  />
-                ))}
-              </ol>
-            </ScrollReveal>
-          </div>
-
-          <div>
-            <ScrollReveal>
-              <h3 className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-text-tertiary">
-                <Icon name="briefcase" size={17} className="text-accent" /> Pengalaman
-              </h3>
-            </ScrollReveal>
-            <ScrollReveal>
-              <ol className="relative flex flex-col gap-6 before:absolute before:bottom-0 before:left-[18px] before:top-0 before:w-px before:bg-border">
-                {experience.map((item) => (
-                  <TimelineItem
-                    key={item.company}
-                    icon="briefcase"
-                    title={item.company}
-                    subtitle={item.role}
-                    period={item.period}
-                    points={item.points}
-                  />
-                ))}
-              </ol>
-            </ScrollReveal>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-</file>
-
-<file path="src/components/Lightbox.jsx">
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
-import Icon from './Icon';
-import Modal from './Modal';
-
-export default function Lightbox({ images, index, onClose, onNext, onPrev }) {
-  const reduceMotion = useReducedMotion();
-  const [touchStart, setTouchStart] = useState(null);
-  const [failed, setFailed] = useState(false);
-  const current = images[index];
-  const total = images.length;
-
-  useEffect(() => {
-    setFailed(false);
-  }, [index, current?.src]);
-
-  useEffect(() => {
-    const handleKeydown = (event) => {
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        onNext();
-      }
-
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        onPrev();
-      }
-    };
-
-    document.addEventListener('keydown', handleKeydown);
-    return () => document.removeEventListener('keydown', handleKeydown);
-  }, [onNext, onPrev]);
-
-  return (
-    <Modal
-      onClose={onClose}
-      label="Galeri gambar proyek"
-      panelClassName="max-w-5xl"
-      backdropClassName="bg-black/90 backdrop-blur-sm"
-    >
-      <div className="relative">
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <p className="text-sm text-white/70" aria-live="polite">
-            Gambar {index + 1} dari {total}
-          </p>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup galeri"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-          >
-            <Icon name="x" size={20} />
-          </button>
-        </div>
-
-        <div className="relative">
-          <AnimatePresence mode="wait" initial={false}>
-            {failed ? (
-              <m.div
-                key={`fallback-${index}`}
-                className="mx-auto flex min-h-[40dvh] max-w-3xl flex-col items-center justify-center gap-3 rounded-lg border border-white/15 bg-white/5 p-8 text-center"
-                initial={reduceMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={reduceMotion ? undefined : { opacity: 0 }}
-                transition={{ duration: reduceMotion ? 0 : 0.25 }}
-              >
-                <Icon name="images" size={32} className="text-white/40" />
-                <p className="text-sm text-white/70">Gambar tidak dapat dimuat.</p>
-                {current?.src ? (
-                  <a
-                    href={current.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-white underline underline-offset-2"
-                  >
-                    Buka gambar di tab baru
-                  </a>
-                ) : null}
-              </m.div>
-            ) : (
-              <m.img
-                key={index}
-                src={current?.src || ''}
-                alt={current?.alt || ''}
-                width={1200}
-                height={800}
-                className="mx-auto max-h-[70dvh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
-                initial={reduceMotion ? false : { opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, x: -40 }}
-                transition={{ duration: reduceMotion ? 0 : 0.25 }}
-                onError={() => setFailed(true)}
-                onTouchStart={(event) => setTouchStart(event.changedTouches[0].screenX)}
-                onTouchEnd={(event) => {
-                  if (touchStart === null) return;
-                  const dx = event.changedTouches[0].screenX - touchStart;
-                  setTouchStart(null);
-                  if (Math.abs(dx) > 50) {
-                    if (dx > 0) onPrev();
-                    else onNext();
-                  }
-                }}
-              />
-            )}
-          </AnimatePresence>
-
-          <button
-            type="button"
-            onClick={onPrev}
-            aria-label="Gambar sebelumnya"
-            className="absolute left-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white/80 transition-colors hover:bg-black/70 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:flex"
-          >
-            <Icon name="chevron-left" size={22} />
-          </button>
-          <button
-            type="button"
-            onClick={onNext}
-            aria-label="Gambar berikutnya"
-            className="absolute right-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white/80 transition-colors hover:bg-black/70 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:flex"
-          >
-            <Icon name="chevron-right" size={22} />
-          </button>
-        </div>
-
-        <div className="mt-3 flex items-center justify-center gap-3 sm:hidden">
-          <button
-            type="button"
-            onClick={onPrev}
-            aria-label="Gambar sebelumnya"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
-          >
-            <Icon name="chevron-left" size={22} />
-          </button>
-          <button
-            type="button"
-            onClick={onNext}
-            aria-label="Gambar berikutnya"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
-          >
-            <Icon name="chevron-right" size={22} />
-          </button>
-        </div>
-      </div>
-    </Modal>
-  );
-}
-</file>
-
-<file path="src/components/Modal.jsx">
-import React, { useEffect, useRef } from 'react';
-import { m, useReducedMotion } from 'framer-motion';
-import useBodyScrollLock from '../hooks/useBodyScrollLock';
-
-const FOCUSABLE_SELECTOR = [
-  'a[href]',
-  'button:not([disabled])',
-  'input:not([disabled])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  '[tabindex]:not([tabindex="-1"])',
-].join(',');
-
-export default function Modal({
-  children,
-  onClose,
-  label,
-  panelClassName = '',
-  backdropClassName = 'bg-black/85 backdrop-blur-sm',
-}) {
-  const panelRef = useRef(null);
-  const previouslyFocused = useRef(null);
-  const reduceMotion = useReducedMotion();
-
-  useBodyScrollLock(true);
-
-  useEffect(() => {
-    previouslyFocused.current = document.activeElement;
-    const panel = panelRef.current;
-
-    const getFocusable = () =>
-      panel
-        ? Array.from(panel.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
-            (element) => element.offsetParent !== null,
-          )
-        : [];
-
-    const first = getFocusable()[0];
-    first?.focus();
-
-    const handleKeydown = (event) => {
-      if (event.key === 'Escape') {
-        event.stopPropagation();
-        onClose();
-        return;
-      }
-
-      if (event.key !== 'Tab') return;
-
-      const items = getFocusable();
-      if (items.length === 0) {
-        event.preventDefault();
-        panel?.focus();
-        return;
-      }
-
-      const firstItem = items[0];
-      const lastItem = items[items.length - 1];
-
-      if (event.shiftKey && document.activeElement === firstItem) {
-        event.preventDefault();
-        lastItem.focus();
-      } else if (!event.shiftKey && document.activeElement === lastItem) {
-        event.preventDefault();
-        firstItem.focus();
-      }
-    };
-
-    document.addEventListener('keydown', handleKeydown);
-
-    return () => {
-      document.removeEventListener('keydown', handleKeydown);
-      const previous = previouslyFocused.current;
-      if (previous && typeof previous.focus === 'function' && document.contains(previous)) {
-        previous.focus();
-      }
-    };
-  }, [onClose]);
-
-  return (
-    <m.div
-      className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-label={label}
-      initial={reduceMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={reduceMotion ? undefined : { opacity: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.2 }}
-    >
-      <div
-        className={`absolute inset-0 ${backdropClassName}`}
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <m.div
-        ref={panelRef}
-        tabIndex={-1}
-        onClick={(event) => event.stopPropagation()}
-        className={`relative z-10 max-h-[calc(100dvh-2rem)] w-full overflow-y-auto outline-none ${panelClassName}`.trim()}
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 8 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
-        transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
-      >
-        {children}
-      </m.div>
-    </m.div>
-  );
-}
-</file>
-
-<file path="src/components/PdfPreview.jsx">
-import React from 'react';
-import Icon from './Icon';
-import Modal from './Modal';
-
-export default function PdfPreview({ certificate, onClose }) {
-  if (!certificate) return null;
-
-  return (
-    <Modal
-      onClose={onClose}
-      label={`Pratinjau sertifikat ${certificate.title}`}
-      panelClassName="max-w-4xl"
-      backdropClassName="bg-black/85 backdrop-blur-sm"
-    >
-      <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4">
-          <div className="min-w-0">
-            <h3 className="truncate text-base font-semibold text-text">{certificate.title}</h3>
-            <p className="text-sm text-text-secondary">{certificate.issuer}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <a
-              href={certificate.file}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium text-text transition-colors hover:border-border-hover hover:bg-surface-2"
-            >
-              <Icon name="external-link" size={16} /> Buka
-            </a>
-            <a
-              href={certificate.file}
-              download={`${certificate.title}.pdf`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent-border px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent-subtle"
-            >
-              <Icon name="download" size={16} /> Unduh
-            </a>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Tutup pratinjau"
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:border-border-hover hover:text-text"
-            >
-              <Icon name="x" size={18} />
-            </button>
-          </div>
-        </div>
-        <object
-          data={`${certificate.file}#view=FitH`}
-          type="application/pdf"
-          className="h-[68dvh] w-full bg-surface-2"
-          aria-label={`Dokumen PDF ${certificate.title}`}
-        >
-          <div className="flex h-[50vh] flex-col items-center justify-center gap-3 p-8 text-center">
-            <Icon name="file-text" size={32} className="text-text-tertiary" />
-            <p className="text-sm text-text-secondary">
-              Pratinjau PDF tidak tersedia di perangkat ini.
-            </p>
-            <a
-              href={certificate.file}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-accent hover:underline"
-            >
-              Buka sertifikat di tab baru
-            </a>
-          </div>
-        </object>
-      </div>
-    </Modal>
-  );
-}
-</file>
-
 <file path="src/components/ThemeToggle.jsx">
 import React from 'react';
 import { m, useReducedMotion } from 'framer-motion';
@@ -961,6 +597,26 @@ export function useTheme() {
 }
 </file>
 
+<file path="AGENTS.md">
+# Aturan proyek
+Portofolio statis Daffa Aria. React 18, Vite 5, Tailwind 3, framer-motion. Deploy: GitHub Pages, base /my-web/.
+
+## Batasan
+- Kerjakan hanya tugas di prompt, hanya pada file yang disebut. Perlu file lain? Tanya dulu.
+- Jangan baca: node_modules/, dist/, package-lock.json, repomix-output.xml, isi public/assets/.
+- Cari dulu (grep), baru baca file yang relevan.
+- Tanpa dependensi, font, framework, atau backend baru.
+- Fakta hanya dari prompt. Jangan mengarang angka, fitur, tautan, atau penerbit. Ragu: tanya.
+- Teks UI berbahasa Indonesia.
+- Pertahankan: tema gelap/terang, skip link, fokus keyboard, prefers-reduced-motion, assetUrl() untuk aset.
+
+## Selesai jika
+- npm run build lolos.
+- JS gzip <= 90 kB, CSS gzip <= 8 kB (awal: 87,05 dan 6,41).
+- Lapor singkat: file yang diubah, hasil build, hal yang belum bisa dipastikan.
+- Jangan commit ke main, push, atau deploy.
+</file>
+
 <file path="postcss.config.js">
 export default {
   plugins: {
@@ -978,90 +634,6 @@ export default defineConfig({
   plugins: [react()],
   base: '/my-web/',
 });
-</file>
-
-<file path="src/components/About.jsx">
-import React from 'react';
-import ScrollReveal from './ScrollReveal';
-import Icon from './Icon';
-import { assetUrl } from '../utils/assetUrl';
-
-const highlights = [
-  { icon: 'wrench', label: 'Problem solving teknis' },
-  { icon: 'network', label: 'Sistem backend & automation' },
-  { icon: 'cpu', label: 'AI & solusi digital' },
-];
-
-export default function About() {
-  return (
-    <section className="section" id="tentang">
-      <div className="container">
-        <ScrollReveal>
-          <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Tentang</p>
-            <h2 className="section__title">Tentang Saya</h2>
-            <p className="section__subtitle">
-              Pendekatan, fokus, dan nilai yang saya bawa dalam setiap proyek
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-          <ScrollReveal>
-            <div className="max-w-2xl">
-              <p className="text-base text-text-secondary">
-                Saya <strong>Junior Backend Developer</strong> yang fokus pada hasil nyata: API
-                yang cepat, sistem yang stabil, dan kode yang terstruktur. Pendekatan saya: pahami
-                masalah dulu, baru tulis kode. Saya percaya sistem yang baik lahir dari kejelasan
-                tujuan, struktur yang rapi, dan eksekusi yang konsisten.
-              </p>
-              <p className="mt-4 text-base text-text-secondary">
-                Saat ini saya aktif membangun proyek mandiri — intelligent search engine, AI code
-                review assistant, dan aplikasi web berbasis Laravel — sambil memperdalam AI,
-                automation, dan software engineering melalui sertifikasi dan eksperimen langsung.
-              </p>
-
-              <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {highlights.map((item) => (
-                  <div
-                    key={item.label}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-surface/70 p-3 text-sm font-medium text-text"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-subtle text-accent">
-                      <Icon name={item.icon} size={18} />
-                    </span>
-                    {item.label}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <figure className="relative mx-auto w-full max-w-md">
-              <div
-                className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-accent/25 via-accent-2/20 to-accent-3/20 blur-xl"
-                aria-hidden="true"
-              />
-              <img
-                src={assetUrl('assets/images/about-collaboration.webp')}
-                alt="Daffa berkolaborasi saat mengerjakan proyek"
-                width="720"
-                height="540"
-                loading="lazy"
-                className="relative w-full rounded-2xl border border-border object-cover shadow-lg"
-              />
-              <figcaption className="relative mt-4 flex items-center gap-2 text-xs text-text-tertiary">
-                <Icon name="map-pin" size={14} className="text-accent" />
-                Berbasis di Cinere, Depok — terbuka untuk kerja remote.
-              </figcaption>
-            </figure>
-          </ScrollReveal>
-        </div>
-      </div>
-    </section>
-  );
-}
 </file>
 
 <file path="src/components/BackToTop.jsx">
@@ -1114,6 +686,569 @@ export default function BackToTop() {
 }
 </file>
 
+<file path="src/components/Journey.jsx">
+import React from 'react';
+import ScrollReveal from './ScrollReveal';
+import Icon from './Icon';
+import { education, experience } from '../data';
+
+function TimelineItem({ icon, title, subtitle, period, points, link }) {
+  return (
+    <li className="relative pl-12">
+      <span
+        className="absolute left-0 top-1 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-2 text-accent"
+        aria-hidden="true"
+      >
+        <Icon name={icon} size={17} />
+      </span>
+      <div className="rounded-lg border border-border bg-surface/70 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h4 className="font-semibold text-text">{title}</h4>
+            <p className="mt-0.5 text-sm text-text-secondary">{subtitle}</p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs text-text-tertiary">
+            <Icon name="calendar" size={12} />
+            {period}
+          </span>
+        </div>
+        {points?.length ? (
+          <ul className="mt-4 flex flex-col gap-2">
+            {points.map((point) => (
+              <li
+                key={point}
+                className="relative pl-4 text-sm leading-relaxed text-text-secondary"
+              >
+                <span className="absolute left-0 top-2 h-1 w-1 rounded-full bg-accent" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {link && (
+          <a
+            href={link.href}
+            className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+          >
+            {link.label}
+            <Icon name="arrow-right" size={12} />
+          </a>
+        )}
+      </div>
+    </li>
+  );
+}
+
+export default function Journey() {
+  return (
+    <section className="section section-tint" id="perjalanan">
+      <div className="container">
+        <ScrollReveal>
+          <div className="section__header">
+            <h2 className="section__title">Pendidikan &amp; Pengalaman</h2>
+            <p className="section__subtitle">
+              Latar belakang akademik dan pengalaman kerja yang membentuk cara saya membangun
+              perangkat lunak.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <ScrollReveal>
+              <ol className="relative flex flex-col gap-6 before:absolute before:bottom-0 before:left-[18px] before:top-0 before:w-px before:bg-border">
+                {education.map((item) => (
+                  <TimelineItem
+                    key={item.institution}
+                    icon="graduation-cap"
+                    title={item.institution}
+                    subtitle={item.degree + (item.note ? ` — ${item.note}` : '')}
+                    period={item.period}
+                  />
+                ))}
+              </ol>
+            </ScrollReveal>
+          </div>
+
+          <div>
+            <ScrollReveal>
+              <ol className="relative flex flex-col gap-6 before:absolute before:bottom-0 before:left-[18px] before:top-0 before:w-px before:bg-border">
+                {experience.map((item) => (
+                  <TimelineItem
+                    key={item.company}
+                    icon="briefcase"
+                    title={item.company}
+                    subtitle={item.role}
+                    period={item.period}
+                    points={item.points}
+                    link={item.studiKasus}
+                  />
+                ))}
+              </ol>
+            </ScrollReveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="src/components/Lightbox.jsx">
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
+import Icon from './Icon';
+import Modal from './Modal';
+
+export default function Lightbox({ images, index, onClose, onNext, onPrev }) {
+  const reduceMotion = useReducedMotion();
+  const [touchStart, setTouchStart] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const current = images[index];
+  const total = images.length;
+
+  useEffect(() => {
+    setFailed(false);
+  }, [index, current?.src]);
+
+  useEffect(() => {
+    const handleKeydown = (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        onNext();
+      }
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        onPrev();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeydown);
+    return () => document.removeEventListener('keydown', handleKeydown);
+  }, [onNext, onPrev]);
+
+  return (
+    <Modal
+      onClose={onClose}
+      label="Galeri gambar proyek"
+      panelClassName="max-w-5xl"
+      backdropClassName="bg-black/90"
+    >
+      <div className="relative">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <p className="text-sm text-white/70" aria-live="polite">
+            Gambar {index + 1} dari {total}
+          </p>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup galeri"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <Icon name="x" size={20} />
+          </button>
+        </div>
+
+        <div className="relative">
+          <AnimatePresence mode="wait" initial={false}>
+            {failed ? (
+              <m.div
+                key={`fallback-${index}`}
+                className="mx-auto flex min-h-[40dvh] max-w-3xl flex-col items-center justify-center gap-3 rounded-lg border border-white/15 bg-white/5 p-8 text-center"
+                initial={reduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reduceMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.25 }}
+              >
+                <Icon name="images" size={32} className="text-white/40" />
+                <p className="text-sm text-white/70">Gambar tidak dapat dimuat.</p>
+                {current?.src ? (
+                  <a
+                    href={current.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-white underline underline-offset-2"
+                  >
+                    Buka gambar di tab baru
+                  </a>
+                ) : null}
+              </m.div>
+            ) : (
+              <m.img
+                key={index}
+                src={current?.src || ''}
+                alt={current?.alt || ''}
+                width={1200}
+                height={800}
+                className="mx-auto max-h-[70dvh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+                initial={reduceMotion ? false : { opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, x: -40 }}
+                transition={{ duration: reduceMotion ? 0 : 0.25 }}
+                onError={() => setFailed(true)}
+                onTouchStart={(event) => setTouchStart(event.changedTouches[0].screenX)}
+                onTouchEnd={(event) => {
+                  if (touchStart === null) return;
+                  const dx = event.changedTouches[0].screenX - touchStart;
+                  setTouchStart(null);
+                  if (Math.abs(dx) > 50) {
+                    if (dx > 0) onPrev();
+                    else onNext();
+                  }
+                }}
+              />
+            )}
+          </AnimatePresence>
+
+          <button
+            type="button"
+            onClick={onPrev}
+            aria-label="Gambar sebelumnya"
+            className="absolute left-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white/80 transition-colors hover:bg-black/70 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:flex"
+          >
+            <Icon name="chevron-left" size={22} />
+          </button>
+          <button
+            type="button"
+            onClick={onNext}
+            aria-label="Gambar berikutnya"
+            className="absolute right-2 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white/80 transition-colors hover:bg-black/70 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:flex"
+          >
+            <Icon name="chevron-right" size={22} />
+          </button>
+        </div>
+
+        <div className="mt-3 flex items-center justify-center gap-3 sm:hidden">
+          <button
+            type="button"
+            onClick={onPrev}
+            aria-label="Gambar sebelumnya"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+          >
+            <Icon name="chevron-left" size={22} />
+          </button>
+          <button
+            type="button"
+            onClick={onNext}
+            aria-label="Gambar berikutnya"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+          >
+            <Icon name="chevron-right" size={22} />
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+</file>
+
+<file path="src/components/Modal.jsx">
+import React, { useEffect, useRef } from 'react';
+import { m, useReducedMotion } from 'framer-motion';
+import useBodyScrollLock from '../hooks/useBodyScrollLock';
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(',');
+
+export default function Modal({
+  children,
+  onClose,
+  label,
+  panelClassName = '',
+  backdropClassName = 'bg-black/85',
+}) {
+  const panelRef = useRef(null);
+  const previouslyFocused = useRef(null);
+  const reduceMotion = useReducedMotion();
+
+  useBodyScrollLock(true);
+
+  useEffect(() => {
+    previouslyFocused.current = document.activeElement;
+    const panel = panelRef.current;
+
+    const getFocusable = () =>
+      panel
+        ? Array.from(panel.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+            (element) => element.offsetParent !== null,
+          )
+        : [];
+
+    const first = getFocusable()[0];
+    first?.focus();
+
+    const handleKeydown = (event) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const items = getFocusable();
+      if (items.length === 0) {
+        event.preventDefault();
+        panel?.focus();
+        return;
+      }
+
+      const firstItem = items[0];
+      const lastItem = items[items.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeydown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeydown);
+      const previous = previouslyFocused.current;
+      if (previous && typeof previous.focus === 'function' && document.contains(previous)) {
+        previous.focus();
+      }
+    };
+  }, [onClose]);
+
+  return (
+    <m.div
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={reduceMotion ? undefined : { opacity: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.2 }}
+    >
+      <div
+        className={`absolute inset-0 ${backdropClassName}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <m.div
+        ref={panelRef}
+        tabIndex={-1}
+        onClick={(event) => event.stopPropagation()}
+        className={`relative z-10 max-h-[calc(100dvh-2rem)] w-full overflow-y-auto outline-none ${panelClassName}`.trim()}
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 8 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
+        transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
+      >
+        {children}
+      </m.div>
+    </m.div>
+  );
+}
+</file>
+
+<file path="src/components/PdfPreview.jsx">
+import React from 'react';
+import Icon from './Icon';
+import Modal from './Modal';
+
+export default function PdfPreview({ certificate, onClose }) {
+  if (!certificate) return null;
+
+  return (
+    <Modal
+      onClose={onClose}
+      label={`Pratinjau sertifikat ${certificate.title}`}
+      panelClassName="max-w-4xl"
+      backdropClassName="bg-black/85"
+    >
+        <div className="overflow-hidden rounded-lg border border-border bg-surface shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4">
+          <div className="min-w-0">
+            <h3 className="truncate text-base font-semibold text-text">{certificate.title}</h3>
+            <p className="text-sm text-text-secondary">{certificate.issuer}</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <a
+              href={certificate.file}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-medium text-text transition-colors hover:border-border-hover hover:bg-surface-2"
+            >
+              <Icon name="external-link" size={16} /> Buka
+            </a>
+            <a
+              href={certificate.file}
+              download={`${certificate.title}.pdf`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-accent-border px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent-subtle"
+            >
+              <Icon name="download" size={16} /> Unduh
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup pratinjau"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:border-border-hover hover:text-text"
+            >
+              <Icon name="x" size={18} />
+            </button>
+          </div>
+        </div>
+        <object
+          data={`${certificate.file}#view=FitH`}
+          type="application/pdf"
+          className="h-[68dvh] w-full bg-surface-2"
+          aria-label={`Dokumen PDF ${certificate.title}`}
+        >
+          <div className="flex h-[50vh] flex-col items-center justify-center gap-3 p-8 text-center">
+            <Icon name="file-text" size={32} className="text-text-tertiary" />
+            <p className="text-sm text-text-secondary">
+              Pratinjau PDF tidak tersedia di perangkat ini.
+            </p>
+            <a
+              href={certificate.file}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-medium text-accent hover:underline"
+            >
+              Buka sertifikat di tab baru
+            </a>
+          </div>
+        </object>
+      </div>
+    </Modal>
+  );
+}
+</file>
+
+<file path="src/utils/assetUrl.js">
+const BASE_URL = import.meta.env.BASE_URL || '/';
+
+export function assetUrl(path) {
+  const normalizedPath = String(path ?? '').replace(/^\/+/, '');
+  // encodeURI meng-encode spasi dan karakter non-ASCII tanpa merusak slash.
+  return encodeURI(`${BASE_URL}${normalizedPath}`);
+}
+</file>
+
+<file path="package.json">
+{
+  "name": "portofolio-daffa",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "homepage": "https://bule2365.github.io/my-web",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "gh-pages -d dist",
+    "predeploy": "npm run build"
+  },
+  "dependencies": {
+    "framer-motion": "^11.2.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.0",
+    "autoprefixer": "^10.4.19",
+    "gh-pages": "^6.1.1",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "vite": "^5.2.12"
+  }
+}
+</file>
+
+<file path="src/components/About.jsx">
+import React from 'react';
+import ScrollReveal from './ScrollReveal';
+import Icon from './Icon';
+import { assetUrl } from '../utils/assetUrl';
+
+const highlights = [
+  { icon: 'wrench', label: 'Pengembangan web full stack' },
+  { icon: 'network', label: 'Frontend & backend' },
+  { icon: 'cpu', label: 'Basis data & SQL' },
+];
+
+export default function About() {
+  return (
+    <section className="section" id="tentang">
+      <div className="container">
+        <ScrollReveal>
+          <div className="section__header">
+            <h2 className="section__title">Tentang Saya</h2>
+            <p className="section__subtitle">
+              Pendekatan, fokus, dan nilai yang saya bawa dalam setiap proyek
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          <ScrollReveal>
+            <div className="max-w-2xl">
+              <p className="text-base text-text-secondary">
+                Mahasiswa S1 Teknik Informatika dan penerima Beasiswa Prestasi dengan fokus pada
+                pengembangan web full stack, berlandaskan kemampuan backend dan SQL. Saya bangun
+                aplikasi web dari antarmuka hingga basis data, dengan pendekatan: pahami masalah
+                dulu, baru tulis kode.
+              </p>
+              <p className="mt-4 text-base text-text-secondary">
+                Saat ini saya aktif mengembangkan sistem web berbasis Laravel dan JavaScript, sambil
+                magang sebagai Full Stack Developer dan memperdalam pengujian E2E serta desain skema
+                basis data.
+              </p>
+
+              <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {highlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-center gap-3 rounded-lg border border-border bg-surface/70 p-3 text-sm font-medium text-text"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-subtle text-accent">
+                      <Icon name={item.icon} size={18} />
+                    </span>
+                    {item.label}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <figure className="relative mx-auto w-full max-w-md">
+              <img
+                src={assetUrl('assets/images/about-collaboration.webp')}
+                alt="Daffa berkolaborasi saat mengerjakan proyek"
+                width="720"
+                height="540"
+                loading="lazy"
+                className="relative w-full rounded-lg border border-border object-cover shadow-lg"
+              />
+              <figcaption className="relative mt-4 flex items-center gap-2 text-xs text-text-tertiary">
+                <Icon name="map-pin" size={14} className="text-accent" />
+                Berbasis di Jakarta Selatan, Depok, dan sekitarnya — terbuka untuk kerja hybrid.
+              </figcaption>
+            </figure>
+          </ScrollReveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
 <file path="src/components/Contact.jsx">
 import React, { useEffect, useState } from 'react';
 import ScrollReveal from './ScrollReveal';
@@ -1121,7 +1256,7 @@ import CTAButton from './CTAButton';
 import Icon from './Icon';
 import { contactInfo } from '../data';
 
-const mailto = `mailto:${contactInfo.email}?subject=Ajakan%20Kerjasama%20Backend%20Development&body=Halo%20Daffa%2C%0A%0ASaya%20tertarik%20untuk%20berdiskusi%20mengenai%20peluang%20kerja%20sama%20backend%20development.%0A%0AMohon%20informasinya%20lebih%20lanjut.%0A%0ATerima%20kasih.%0A%0ASalam%2C%0A%5BNama%20Pengirim%5D`;
+const mailto = `mailto:${contactInfo.email}?subject=Ajakan%20Kerjasama%20Pengembangan%20Web%20Full%20Stack&body=Halo%20Daffa%2C%0A%0ASaya%20tertarik%20untuk%20berdiskusi%20mengenai%20peluang%20kerja%20sama%20pengembangan%20web%20full%20stack.%0A%0AMohon%20informasinya%20lebih%20lanjut.%0A%0ATerima%20kasih.%0A%0ASalam%2C%0A%5BNama%20Pengirim%5D`;
 
 function displayUrl(url) {
   return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -1205,9 +1340,6 @@ export default function Contact() {
       <div className="container">
         <ScrollReveal>
           <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Kontak
-            </p>
             <h2 className="section__title">Hubungi Saya</h2>
             <p className="section__subtitle">
               Tertarik berkolaborasi? Pilih kanal yang paling nyaman untuk Anda.
@@ -1221,7 +1353,7 @@ export default function Contact() {
               {items.map((item) => {
                 const content = (
                   <>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-subtle text-accent">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-accent-subtle text-accent">
                       <Icon name={item.icon} size={19} />
                     </span>
                     <span className="min-w-0">
@@ -1242,7 +1374,7 @@ export default function Contact() {
                     {...(item.external
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    className="flex items-start gap-4 rounded-xl transition-colors hover:text-accent"
+                    className="flex items-start gap-4 rounded-lg transition-colors hover:text-accent"
                   >
                     {content}
                   </a>
@@ -1254,11 +1386,11 @@ export default function Contact() {
               })}
             </div>
 
-            <div className="flex flex-col justify-center rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <div className="flex flex-col justify-center rounded-lg border border-border bg-surface p-6 sm:p-8">
               <h3 className="text-xl font-semibold text-text">Siap untuk Kolaborasi?</h3>
               <p className="mt-3 max-w-[440px] text-text-secondary">
                 Saya selalu terbuka untuk proyek baru, ide segar, dan kesempatan belajar. Jika
-                Anda mencari backend developer yang serius dan detail-oriented, mari bicara.
+                Anda mencari developer web full stack yang serius dan detail-oriented, mari bicara.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
@@ -1278,7 +1410,7 @@ export default function Contact() {
                   href={contactInfo.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-emerald-600/30 px-5 py-3 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:text-emerald-400"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent-border px-5 py-3 text-sm font-medium text-accent transition-colors hover:bg-accent-subtle"
                 >
                   <Icon name="whatsapp" size={17} /> WhatsApp
                 </a>
@@ -1290,185 +1422,6 @@ export default function Contact() {
       </div>
     </section>
   );
-}
-</file>
-
-<file path="src/components/Footer.jsx">
-import React from 'react';
-import Icon from './Icon';
-import { contactInfo } from '../data';
-
-const socials = [
-  { href: contactInfo.github, label: 'GitHub Daffa', icon: 'github' },
-  { href: contactInfo.linkedin, label: 'LinkedIn Daffa', icon: 'linkedin' },
-  { href: contactInfo.whatsapp, label: 'WhatsApp Daffa', icon: 'whatsapp' },
-  {
-    href: `mailto:${contactInfo.email}?subject=Ajakan%20Kerjasama%20Backend%20Development`,
-    label: 'Email Daffa',
-    icon: 'mail',
-  },
-];
-
-export default function Footer() {
-  return (
-    <footer className="border-t border-border py-12">
-      <div className="container">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <a href="#hero" className="text-base font-semibold text-text hover:opacity-80">
-            Daffa Aria
-          </a>
-          <p className="max-w-md text-sm text-text-secondary">
-            Junior Backend Developer — membangun API yang cepat, sistem yang stabil, dan solusi
-            yang menyelesaikan masalah nyata.
-          </p>
-          <div className="flex gap-3">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                {...(social.icon === 'mail'
-                  ? {}
-                  : { target: '_blank', rel: 'noopener noreferrer' })}
-                aria-label={social.label}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-text-secondary transition-colors hover:border-border-hover hover:bg-surface-2 hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <Icon name={social.icon} size={18} />
-              </a>
-            ))}
-          </div>
-          <p className="text-xs text-text-tertiary">
-            &copy; {new Date().getFullYear()} Muhammad Daffa Aria Firmansyah
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
-}
-</file>
-
-<file path="src/components/Skills.jsx">
-import React from 'react';
-import ScrollReveal from './ScrollReveal';
-import Icon from './Icon';
-import { skills } from '../data';
-
-const primaryGroups = [
-  { title: 'Bahasa Pemrograman', icon: 'code', items: skills.languages },
-  { title: 'Framework', icon: 'layers', items: skills.frameworks },
-  { title: 'Database', icon: 'database', items: skills.databases },
-];
-
-const supportGroups = [
-  { title: 'Tools & Platform', icon: 'wrench', items: skills.tools },
-  { title: 'Fokus Utama', icon: 'target', items: skills.focus, accent: true },
-];
-
-export default function Skills() {
-  return (
-    <section className="section" id="keahlian">
-      <div className="container">
-        <ScrollReveal>
-          <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Keahlian
-            </p>
-            <h2 className="section__title">Keahlian Teknis</h2>
-            <p className="section__subtitle">
-              Teknologi yang saya gunakan sehari-hari untuk membangun backend dan sistem
-              otomasi.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid gap-4 md:grid-cols-3">
-          {primaryGroups.map((group) => (
-            <ScrollReveal key={group.title} className="h-full" itemClassName="h-full">
-              <div className="h-full rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-hover">
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-subtle text-accent">
-                    <Icon name={group.icon} size={19} />
-                  </span>
-                  <h3 className="text-sm font-semibold text-text">{group.title}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="inline-flex items-center rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium text-text-secondary"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {supportGroups.map((group) => (
-            <ScrollReveal key={group.title} className="h-full" itemClassName="h-full">
-              <div className="h-full rounded-xl border border-border bg-surface/60 p-5">
-                <div className="mb-3 flex items-center gap-2">
-                  <Icon name={group.icon} size={16} className="text-text-tertiary" />
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-text-tertiary">
-                    {group.title}
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span key={item} className={`chip ${group.accent ? 'chip--accent' : ''}`}>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-</file>
-
-<file path="src/utils/assetUrl.js">
-const BASE_URL = import.meta.env.BASE_URL || '/';
-
-export function assetUrl(path) {
-  const normalizedPath = String(path ?? '').replace(/^\/+/, '');
-  // encodeURI meng-encode spasi dan karakter non-ASCII tanpa merusak slash.
-  return encodeURI(`${BASE_URL}${normalizedPath}`);
-}
-</file>
-
-<file path="package.json">
-{
-  "name": "portofolio-daffa",
-  "private": true,
-  "version": "2.0.0",
-  "type": "module",
-  "homepage": "https://bule2365.github.io/my-web",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "deploy": "gh-pages -d dist",
-    "predeploy": "npm run build"
-  },
-  "dependencies": {
-    "framer-motion": "^11.2.6",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.0",
-    "autoprefixer": "^10.4.19",
-    "gh-pages": "^6.1.1",
-    "postcss": "^8.4.38",
-    "tailwindcss": "^3.4.4",
-    "vite": "^5.2.12"
-  }
 }
 </file>
 
@@ -1523,6 +1476,156 @@ export default function CTAButton({
 }
 </file>
 
+<file path="src/components/Footer.jsx">
+import React from 'react';
+import Icon from './Icon';
+import { contactInfo } from '../data';
+
+const socials = [
+  { href: contactInfo.github, label: 'GitHub Daffa', icon: 'github' },
+  { href: contactInfo.linkedin, label: 'LinkedIn Daffa', icon: 'linkedin' },
+  { href: contactInfo.whatsapp, label: 'WhatsApp Daffa', icon: 'whatsapp' },
+  {
+    href: `mailto:${contactInfo.email}?subject=Ajakan%20Kerjasama%20Pengembangan%20Web%20Full%20Stack`,
+    label: 'Email Daffa',
+    icon: 'mail',
+  },
+];
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-border py-12">
+      <div className="container">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <a href="#hero" className="text-base font-semibold text-text hover:opacity-80">
+            Daffa Aria
+          </a>
+          <p className="max-w-md text-sm text-text-secondary">
+            Junior Full Stack Developer | Laravel & JavaScript — membangun aplikasi web dari antarmuka hingga basis data.
+          </p>
+          <div className="flex gap-3">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                {...(social.icon === 'mail'
+                  ? {}
+                  : { target: '_blank', rel: 'noopener noreferrer' })}
+                aria-label={social.label}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-text-secondary transition-colors hover:border-border-hover hover:bg-surface-2 hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <Icon name={social.icon} size={18} />
+              </a>
+            ))}
+          </div>
+          <p className="text-xs text-text-tertiary">
+            &copy; {new Date().getFullYear()} Muhammad Daffa Aria Firmansyah
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+</file>
+
+<file path="src/components/Skills.jsx">
+import React from 'react';
+import ScrollReveal from './ScrollReveal';
+import Icon from './Icon';
+import { skills } from '../data';
+
+const primaryGroups = [
+  { title: 'Bahasa', icon: 'code', items: skills.languages },
+  { title: 'Backend & Database', icon: 'layers', items: skills.frameworks.concat(skills.databases) },
+  { title: 'Frontend', icon: 'layout', items: ['React', 'Tailwind CSS', 'HTML5', 'CSS3'] },
+];
+
+const supportGroups = [
+  { title: 'Tools', icon: 'wrench', items: skills.tools },
+  { title: 'AI & Office', icon: 'cpu', items: ['Integrasi LLM API (Gemini)', 'AI-assisted development', 'Microsoft Excel', 'Microsoft Word'] },
+];
+
+export default function Skills() {
+  return (
+    <section className="section" id="keahlian">
+      <div className="container">
+        <ScrollReveal>
+          <div className="section__header">
+            <h2 className="section__title">Keahlian Teknis</h2>
+            <p className="section__subtitle">
+              Teknologi yang saya gunakan untuk mengembangkan web full stack, dari antarmuka hingga basis data.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {primaryGroups.map((group) => (
+            <ScrollReveal key={group.title} className="h-full" itemClassName="h-full">
+              <div className="h-full rounded-lg border border-border bg-surface p-6 transition-colors hover:border-border-hover">
+                <div className="mb-4 flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-subtle text-accent">
+                    <Icon name={group.icon} size={19} />
+                  </span>
+                  <h3 className="text-sm font-semibold text-text">{group.title}</h3>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="inline-flex items-center rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium text-text-secondary"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {supportGroups.map((group) => (
+            <ScrollReveal key={group.title} className="h-full" itemClassName="h-full">
+              <div className="h-full rounded-lg border border-border bg-surface/60 p-5">
+                <div className="mb-3 flex items-center gap-2">
+                  <Icon name={group.icon} size={16} className="text-text-tertiary" />
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-text-tertiary">
+                    {group.title}
+                  </h3>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span key={item} className={`chip`}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+</file>
+
+<file path="src/main.jsx">
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import { ThemeProvider } from './theme';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
+  </React.StrictMode>,
+);
+</file>
+
 <file path="src/components/ScrollReveal.jsx">
 import React from 'react';
 import { m, useReducedMotion } from 'framer-motion';
@@ -1547,7 +1650,7 @@ export default function ScrollReveal({ children, className = '', itemClassName =
     visible: {
       opacity: 1,
       y: 0,
-      transition: reduceMotion ? { duration: 0 } : { duration: 0.6, ease: EASE },
+      transition: reduceMotion ? { duration: 0 } : { duration: 0.3, ease: EASE },
     },
   };
 
@@ -1610,58 +1713,50 @@ const projects = [
     title: 'Intelligent Search & Recommendation Engine',
     desc: 'Search engine dan recommendation system e-commerce hybrid yang menggabungkan BM25, semantic search, dan collaborative filtering.',
     details: [
-      'BM25 search latency rata-rata 4,6ms per query pada 2.000 produk',
       'Hybrid search atasi vocabulary mismatch',
       'Cold start fallback tanpa error atau hasil kosong',
+      '4 metode pencarian: BM25, semantic, collaborative filtering, dan rekomendasi',
     ],
-    metric: { value: '4,6ms', label: 'rata-rata per query pada 2.000 produk' },
+    metric: { value: '4', label: 'metode pencarian' },
     github: 'https://github.com/Bule2365/intelligent-search-recommendation-engine',
+  },
+  {
+    id: 'perpustakaan',
+    tags: ['Laravel', 'PHP', 'SQL'],
+    title: 'Sistem Manajemen Perpustakaan',
+    desc: 'Proyek kuliah semester 2 untuk manajemen perpustakaan dengan pencarian buku, pengurangan stok otomatis saat peminjaman, dan pengingat email/WhatsApp.',
+    details: [
+      'Pencarian buku dalam katalog perpustakaan',
+      'Pengurangan stok secara otomatis saat buku dipinjam',
+      'Pengingat peminjaman melalui email dan WhatsApp',
+    ],
+  },
+];
+
+const caseStudies = [
+  {
+    id: 'its-tennis',
+    title: 'Indonesian Tennis Society (ITS)',
+    company: 'PT Prima Gemilang Futuristik',
+    role: 'Full Stack Developer (Magang, Remote Fleksibel)',
+    period: 'September 2026 – Sekarang',
+    problem: 'Relasi data tidak sinkron, kolom tidak lengkap, data tidak tampil, dan ranking ditulis manual.',
+    decision: [
+      'Usul migrasi Firebase ke Supabase (PostgreSQL) yang disetujui tim.',
+      'Usul pemindahan hosting Vercel ke Hostinger agar biaya lebih terkendali. (Hanya usulan.)',
+    ],
+    result: [
+      'Skema 51 tabel direkayasa ulang dan relasi diperbaiki.',
+      '40+ halaman untuk pemain, wasit, dan admin.',
+      'ITS Ranking (match, win rate, poin, lose, medal) dari data database.',
+      'Dashboard admin, pembayaran manual dengan unggah bukti, halaman wasit, dan live score publik.',
+    ],
   },
 ];
 
 const certificates = [
   {
     id: 1,
-    title: 'Build an AI Agent',
-    issuer: 'IBM SkillsBuild',
-    date: '2026-07-15',
-    category: 'ai',
-    file: assetUrl('assets/certificates/BuildanAIAgent_Badge20260715-20-m898ux.pdf'),
-  },
-  {
-    id: 2,
-    title: 'Claude 101',
-    issuer: 'Anthropic Courses',
-    date: '2026-07',
-    category: 'ai',
-    file: assetUrl('assets/certificates/Certificate-of-completion-Claude-101.pdf'),
-  },
-  {
-    id: 3,
-    title: 'Intelligent by Design: Build an AI Agent',
-    issuer: 'IBM SkillsBuild',
-    date: '2026-07-15',
-    category: 'ai',
-    file: assetUrl('assets/certificates/Intelligent_by_Design_build_and_AI_agent.pdf'),
-  },
-  {
-    id: 4,
-    title: 'Introduction to Large Language Models',
-    issuer: 'IBM SkillsBuild',
-    date: '2026-07-14',
-    category: 'ai',
-    file: assetUrl('assets/certificates/Introduction_to_Large_Language_Models.pdf'),
-  },
-  {
-    id: 5,
-    title: 'Troubleshoot Your Code Using IBM Bob',
-    issuer: 'IBM SkillsBuild',
-    date: '2026-07-14',
-    category: 'ai',
-    file: assetUrl('assets/certificates/Lab_Troubleshoot_your_code_using_ibm_bob.pdf'),
-  },
-  {
-    id: 6,
     title: 'AI for Work Productivity',
     issuer: 'MySkill',
     date: '2026-06-12',
@@ -1669,44 +1764,44 @@ const certificates = [
     file: assetUrl('assets/certificates/Muhammad Daffa Aria Firmansyah E-Certificate SC AI for Work Productivity Juni 2026.pdf'),
   },
   {
-    id: 7,
+    id: 2,
     title: 'Introduction to Information Security',
-    issuer: 'IBM SkillsBuild',
+    issuer: 'Cyber Academy (Cyber Army Indonesia)',
     date: '2026-06-17',
     category: 'security',
+    note: 'Diterbitkan atas nama panggilan saya, Bul Bul',
     file: assetUrl('assets/certificates/Certificate-of-Completion-Introduction-to-Information-Security.pdf'),
   },
   {
-    id: 8,
+    id: 3,
     title: 'Microsoft Excel Basic',
-    issuer: 'Microsoft',
+    issuer: 'MySkill',
     date: '2026-06-03',
-    category: 'microsoft',
+    category: 'office',
     file: assetUrl('assets/certificates/muhammad-daffa-aria-firmansyah_microsoft-excel-basic.pdf'),
   },
   {
-    id: 9,
+    id: 4,
     title: 'Microsoft Word',
-    issuer: 'Microsoft',
+    issuer: 'MySkill',
     date: '2026-06-17',
-    category: 'microsoft',
+    category: 'office',
     file: assetUrl('assets/certificates/muhammad-daffa-aria-firmansyah_microsoft-word.pdf'),
   },
 ];
 
 const skills = {
-  languages: ['Python', 'PHP', 'JavaScript'],
-  databases: ['MySQL', 'SQLite', 'PostgreSQL'],
-  frameworks: ['FastAPI', 'Laravel', 'Node.js', 'Next.js'],
-  tools: ['Git', 'GitHub', 'Docker', 'WSL', 'AI-Assisted Development'],
-  focus: ['Backend Development', 'AI & Automation', 'System Design', 'Problem Solving'],
+  languages: ['JavaScript', 'PHP', 'SQL', 'Python (dasar)'],
+  frameworks: ['Node.js', 'Next.js', 'Laravel'],
+  databases: ['PostgreSQL', 'Supabase', 'MySQL', 'SQLite', 'desain skema'],
+  tools: ['Git & GitHub', 'E2E testing', 'WSL', 'FastAPI (dasar)'],
 };
 
 const contactInfo = {
   email: 'ariadaffa127@gmail.com',
   phone: '+62 815-2365-1797',
   whatsapp: 'https://wa.me/6281523651797',
-  location: 'Cinere, Depok',
+  location: 'Jakarta Selatan, Depok, dan sekitarnya',
   linkedin: 'https://linkedin.com/in/leaddaf',
   github: 'https://github.com/Bule2365',
 };
@@ -1716,25 +1811,25 @@ const education = [
     institution: 'Institut Bisnis dan Informatika Kosgoro 1957',
     degree: 'S1 Teknik Informatika',
     period: '2025 – Sekarang',
-    note: 'Penerima Beasiswa Prestasi',
+    note: 'IPK 3,64 (Semester 3). Penerima Beasiswa Prestasi (non-akademik) sebagai atlet pencak silat.',
   },
   {
     institution: 'Sekolah Menengah Kejuruan Informatika Utama',
     degree: 'Pengembangan Perangkat Lunak dan Gim',
     period: '2022 – 2025',
-    note: null,
+    note: 'Anggota OSIS',
   },
 ];
 
 const experience = [
   {
     company: 'PT Prima Gemilang Futuristik',
-    role: 'Full Stack Developer (Magang — Flexible Remote)',
+    role: 'Full Stack Developer (Magang, Remote Fleksibel)',
     period: 'September 2026 – Sekarang',
+    studiKasus: { label: 'Lihat studi kasus ITS', href: '#studi-kasus' },
     points: [
-      'Merancang dan mengembangkan fitur backend serta frontend untuk ekosistem web Indonesian Tennis Society menggunakan Node.js, Next.js, dan PostgreSQL.',
-      'Mengidentifikasi, melakukan debugging, dan menyelesaikan bug pada logika bisnis sistem untuk menjaga stabilitas dan performa aplikasi.',
-      'Berkolaborasi aktif dengan Project Manager dalam perencanaan sprint untuk memastikan penyelesaian fitur tepat waktu.',
+      'Mengusulkan migrasi Firebase ke Supabase (PostgreSQL) yang disetujui tim; merancang ulang skema dan merelasikan 51 tabel.',
+      'Mengembangkan ITS Ranking, dashboard admin, pembayaran manual, halaman wasit, dan live score publik dari data database.',
     ],
   },
   {
@@ -1742,13 +1837,13 @@ const experience = [
     role: 'Software Engineer & Pengembang Sistem (Proyek Internal)',
     period: 'Agustus 2026 – Sekarang',
     points: [
-      'Merancang arsitektur sistem backend dan menentukan tech stack utama untuk digitalisasi ekosistem operasional sanggar.',
-      'Membangun fitur manajemen kegiatan dan keanggotaan guna meningkatkan efisiensi operasional dan administrasi organisasi.',
+      'Merancang arsitektur dan menentukan tech stack untuk digitalisasi manajemen sanggar.',
+      'Mengembangkan tampilan kalender kegiatan (tahap awal).',
     ],
   },
 ];
 
-export { projectImages, projects, certificates, skills, contactInfo, education, experience };
+export { projectImages, projects, caseStudies, certificates, skills, contactInfo, education, experience };
 </file>
 
 <file path="src/index.css">
@@ -1775,19 +1870,13 @@ export { projectImages, projects, certificates, skills, contactInfo, education, 
   --color-accent-solid-hover: #1d4ed8;
   --color-accent-subtle: rgba(59, 130, 246, 0.1);
   --color-accent-border: rgba(59, 130, 246, 0.25);
-  --color-accent-2: #7c3aed;
-  --color-accent-3: #06b6d4;
   --color-bg-rgb: 10 10 11;
   --color-surface-rgb: 17 17 19;
   --color-surface-2-rgb: 26 26 29;
   --color-accent-rgb: 59 130 246;
-  --color-accent-2-rgb: 124 58 237;
-  --color-accent-3-rgb: 6 182 212;
   --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius-sm: 6px;
-  --radius-md: 8px;
   --radius-lg: 12px;
-  --radius-xl: 16px;
   --radius-full: 9999px;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -1811,14 +1900,10 @@ export { projectImages, projects, certificates, skills, contactInfo, education, 
   --color-accent-solid-hover: #1d4ed8;
   --color-accent-subtle: rgba(37, 99, 235, 0.08);
   --color-accent-border: rgba(37, 99, 235, 0.2);
-  --color-accent-2: #6d28d9;
-  --color-accent-3: #0891b2;
   --color-bg-rgb: 250 250 250;
   --color-surface-rgb: 255 255 255;
   --color-surface-2-rgb: 241 241 243;
   --color-accent-rgb: 37 99 235;
-  --color-accent-2-rgb: 109 40 217;
-  --color-accent-3-rgb: 8 145 178;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
@@ -1938,7 +2023,7 @@ export { projectImages, projects, certificates, skills, contactInfo, education, 
   }
 
   .section {
-    padding-block: clamp(4.5rem, 9vw, 7rem);
+    padding-block: clamp(3rem, 6vw, 5rem);
   }
 
   .section__header {
@@ -2007,21 +2092,7 @@ export { projectImages, projects, certificates, skills, contactInfo, education, 
   }
 
   .text-gradient {
-    background: linear-gradient(
-      100deg,
-      var(--color-accent) 0%,
-      var(--color-accent-2) 52%,
-      var(--color-accent-3) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .section-tint {
-    background:
-      linear-gradient(180deg, rgba(59, 130, 246, 0.04), transparent 45%),
-      var(--color-bg);
+    color: var(--color-text);
   }
 }
 
@@ -2050,22 +2121,6 @@ export { projectImages, projects, certificates, skills, contactInfo, education, 
 }
 </file>
 
-<file path="src/main.jsx">
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
-import { ThemeProvider } from './theme';
-import './index.css';
-
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
-  </React.StrictMode>,
-);
-</file>
-
 <file path="tailwind.config.js">
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -2090,8 +2145,6 @@ export default {
           'solid-hover': 'var(--color-accent-solid-hover)',
           subtle: 'var(--color-accent-subtle)',
           border: 'var(--color-accent-border)',
-          2: 'rgb(var(--color-accent-2-rgb) / <alpha-value>)',
-          3: 'rgb(var(--color-accent-3-rgb) / <alpha-value>)',
         },
       },
       fontFamily: {
@@ -2111,14 +2164,14 @@ import Icon from './Icon';
 import PdfPreview from './PdfPreview';
 import { certificates } from '../data';
 
-const filters = ['all', 'ai', 'productivity', 'security', 'microsoft'];
+const filters = ['all', 'ai', 'productivity', 'security', 'office'];
 
 const filterLabels = {
   all: 'Semua',
   ai: 'AI',
   productivity: 'Productivity',
   security: 'Security',
-  microsoft: 'Microsoft',
+  office: 'Office',
 };
 
 const MONTHS = [
@@ -2152,12 +2205,22 @@ const sortedCertificates = [...certificates].sort((a, b) => {
 
 export default function Certificates() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [showAll, setShowAll] = useState(false);
   const [previewCertificate, setPreviewCertificate] = useState(null);
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 768);
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const filtered =
     activeFilter === 'all'
       ? sortedCertificates
       : sortedCertificates.filter((certificate) => certificate.category === activeFilter);
+
+  const displayed = showAll ? filtered : filtered.slice(0, 3);
 
   const counts = filters.reduce((accumulator, filter) => {
     accumulator[filter] =
@@ -2167,6 +2230,17 @@ export default function Certificates() {
     return accumulator;
   }, {});
 
+  const openPreview = useCallback(
+    (certificate) => {
+      if (isMobile) {
+        window.open(certificate.file, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      setPreviewCertificate(certificate);
+    },
+    [isMobile],
+  );
+
   const closePreview = useCallback(() => setPreviewCertificate(null), []);
 
   return (
@@ -2174,9 +2248,6 @@ export default function Certificates() {
       <div className="container">
         <ScrollReveal>
           <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              {String(certificates.length).padStart(2, '0')} Kredensial
-            </p>
             <h2 className="section__title">Sertifikat</h2>
             <p className="section__subtitle">
               Bukti kompetensi dan pembelajaran berkelanjutan — terbaru lebih dulu.
@@ -2214,25 +2285,34 @@ export default function Certificates() {
               })}
             </div>
 
-            <p className="text-sm text-text-tertiary" aria-live="polite">
-              Menampilkan {filtered.length} dari {sortedCertificates.length} sertifikat
-            </p>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:border-border-hover hover:text-text"
+              >
+                {showAll ? 'Ringkas' : `Lihat semua (${sortedCertificates.length})`}
+              </button>
+              <p className="text-sm text-text-tertiary" aria-live="polite">
+                Menampilkan {displayed.length} dari {sortedCertificates.length} sertifikat
+              </p>
+            </div>
           </div>
         </ScrollReveal>
 
         <ScrollReveal>
           {filtered.length === 0 ? (
-            <div className="rounded-2xl border border-border bg-surface py-12 text-center text-text-secondary">
+            <div className="rounded-lg border border-border bg-surface py-12 text-center text-text-secondary">
               <p>Tidak ada sertifikat pada kategori ini.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((certificate) => {
+              {displayed.map((certificate) => {
                 const dateLabel = formatDate(certificate.date);
                 return (
                   <article
                     key={certificate.id}
-                    className="flex h-full flex-col rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-border-hover"
+                    className="flex h-full flex-col rounded-lg border border-border bg-surface p-5 transition-colors hover:border-border-hover"
                   >
                     <div className="mb-4 flex items-start justify-between gap-3">
                       <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-subtle text-accent">
@@ -2246,6 +2326,12 @@ export default function Certificates() {
                     <h3 className="text-base font-semibold leading-snug text-text">
                       {certificate.title}
                     </h3>
+
+                    {certificate.note && (
+                      <p className="mt-1 text-xs text-text-secondary italic">
+                        {certificate.note}
+                      </p>
+                    )}
 
                     <div className="mt-2 flex items-center gap-2 text-sm text-text-secondary">
                       <Icon name="building" size={14} className="text-text-tertiary" />
@@ -2264,7 +2350,7 @@ export default function Certificates() {
                     <div className="mt-auto flex flex-wrap gap-2 pt-5">
                       <button
                         type="button"
-                        onClick={() => setPreviewCertificate(certificate)}
+                        onClick={() => openPreview(certificate)}
                         className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-accent-border px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent-subtle"
                       >
                         <Icon name="eye" size={14} />
@@ -2350,9 +2436,6 @@ export default function Projects() {
       <div className="container">
         <ScrollReveal>
           <div className="section__header">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Proyek
-            </p>
             <h2 className="section__title">Proyek Unggulan</h2>
             <p className="section__subtitle">
               Proyek nyata yang menunjukkan kemampuan teknis dan cara saya menyelesaikan masalah.
@@ -2367,27 +2450,28 @@ export default function Projects() {
 
             return (
               <ScrollReveal key={project.id}>
-                <article className="group overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-border-hover">
+                <article className="group overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-border-hover">
                   <div className="grid lg:grid-cols-2">
-                    <div
-                      className={`relative aspect-video overflow-hidden border-b border-border bg-surface-2 lg:aspect-auto lg:min-h-full ${
-                        reversed ? 'lg:order-2 lg:border-b-0 lg:border-l' : 'lg:border-b-0 lg:border-r'
-                      }`}
-                    >
-                      <img
-                        src={gallery[0]?.src}
-                        alt={`${project.title} — tampilan utama`}
-                        width="960"
-                        height="540"
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                      <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-                        <Icon name="images" size={13} />
-                        {gallery.length} screenshot
-                      </span>
-                    </div>
-
+                    {gallery.length > 0 ? (
+                      <div
+                        className={`relative aspect-video overflow-hidden border-b border-border bg-surface-2 lg:aspect-auto lg:min-h-full ${
+                          reversed ? 'lg:order-2 lg:border-b-0 lg:border-l' : 'lg:border-b-0 lg:border-r'
+                        }`}
+                      >
+                        <img
+                          src={gallery[0]?.src}
+                          alt={`${project.title} — tampilan utama`}
+                          width="960"
+                          height="540"
+                          loading="lazy"
+                          className="h-full w-full object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white">
+                          <Icon name="images" size={13} />
+                          {gallery.length} screenshot
+                        </span>
+                      </div>
+                    ) : null}
                     <div className="flex flex-col justify-center p-6 sm:p-8">
                       <div className="flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
@@ -2402,12 +2486,14 @@ export default function Projects() {
                         {project.desc}
                       </p>
 
-                      <div className="mt-5 inline-flex w-fit items-baseline gap-2 rounded-xl border border-accent-border bg-accent-subtle px-4 py-2.5">
-                        <span className="text-xl font-bold text-gradient sm:text-2xl">
+                      {project.metric && (
+                        <div className="mt-5 inline-flex w-fit items-baseline gap-2 rounded-lg border border-accent-border bg-accent-subtle px-4 py-2.5">
+                        <span className="text-xl font-bold sm:text-2xl">
                           {project.metric.value}
                         </span>
-                        <span className="text-xs text-text-secondary">{project.metric.label}</span>
-                      </div>
+                          <span className="text-xs text-text-secondary">{project.metric.label}</span>
+                        </div>
+                      )}
 
                       <ul className="mt-5 flex flex-col gap-2">
                         {project.details.map((detail) => (
@@ -2419,25 +2505,29 @@ export default function Projects() {
                       </ul>
 
                       <div className="mt-6 flex flex-wrap gap-2">
-                        <button
-                          type="button"
-                          onClick={() => openLightbox(project.id)}
-                          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-surface-2 px-4 py-2 text-sm font-medium text-text transition-colors hover:border-border-hover"
-                        >
-                          <Icon name="images" size={16} />
-                          Lihat Galeri
-                          <span className="text-text-tertiary">({gallery.length})</span>
-                        </button>
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent-border px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent-subtle"
-                        >
-                          <Icon name="github" size={16} />
-                          GitHub
-                          <Icon name="external-link" size={14} />
-                        </a>
+                        {gallery.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => openLightbox(project.id)}
+                            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-surface-2 px-4 py-2 text-sm font-medium text-text transition-colors hover:border-border-hover"
+                          >
+                            <Icon name="images" size={16} />
+                            Lihat Galeri
+                            <span className="text-text-tertiary">({gallery.length})</span>
+                          </button>
+                        )}
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-accent-border px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent-subtle"
+                          >
+                            <Icon name="github" size={16} />
+                            GitHub
+                            <Icon name="external-link" size={14} />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -2471,7 +2561,6 @@ import { m, useReducedMotion } from "framer-motion";
 import CTAButton from "./CTAButton";
 import Icon from "./Icon";
 import { assetUrl } from "../utils/assetUrl";
-import { certificates, projects } from "../data";
 
 const ease = [0.25, 0.46, 0.45, 0.94];
 
@@ -2479,11 +2568,10 @@ export default function Hero() {
   const reduceMotion = useReducedMotion();
 
   const fadeUp = {
-    hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 28 },
+    hidden: { opacity: reduceMotion ? 1 : 0 },
     visible: {
       opacity: 1,
-      y: 0,
-      transition: { duration: reduceMotion ? 0 : 0.65, ease },
+      transition: { duration: reduceMotion ? 0 : 0.3 },
     },
   };
 
@@ -2492,7 +2580,7 @@ export default function Hero() {
     visible: {
       transition: reduceMotion
         ? { duration: 0 }
-        : { staggerChildren: 0.08, delayChildren: 0.12 },
+        : { staggerChildren: 0.08, delayChildren: 0.1 },
     },
   };
 
@@ -2501,19 +2589,10 @@ export default function Hero() {
       id="hero"
       className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-24 sm:pt-28"
     >
-      <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        aria-hidden="true"
-      >
-        <div className="absolute -right-24 top-10 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-accent-2/15 blur-3xl" />
-        <div className="absolute left-1/2 top-1/3 h-56 w-56 -translate-x-1/2 rounded-full bg-accent-3/10 blur-3xl" />
-      </div>
-
       <div className="container">
         <m.div
           variants={stagger}
-          initial={reduceMotion ? false : "hidden"}
+          initial={false}
           animate="visible"
           className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14"
         >
@@ -2524,7 +2603,7 @@ export default function Hero() {
                   className="h-2 w-2 rounded-full bg-accent"
                   aria-hidden="true"
                 />
-                Fokus Backend Development
+                Pengembangan Web Full Stack
               </span>
             </m.div>
 
@@ -2539,19 +2618,19 @@ export default function Hero() {
               variants={fadeUp}
               className="mt-3 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-balance md:text-5xl lg:text-6xl"
             >
-              Junior <span className="text-gradient">Backend Developer</span>
+              Junior Full Stack Developer
             </m.h1>
 
             <m.p
               variants={fadeUp}
               className="mt-5 max-w-xl text-lg text-text-secondary"
             >
-              Bangun backend yang tangguh. Selesaikan masalah yang sebenarnya —
-              API cepat, sistem stabil, dan kode yang mudah dirawat.
+              Bangun aplikasi web yang tangguh dari front end hingga basis data —
+              antarmuka yang ramai, API yang cepat, dan kode yang mudah dirawat.
             </m.p>
 
             <m.div variants={fadeUp} className="mt-6 flex flex-wrap gap-2">
-              {["Python", "FastAPI", "Laravel", "AI Automation"].map((tag) => (
+              {["Laravel", "JavaScript", "PostgreSQL", "React"].map((tag) => (
                 <span key={tag} className="chip">
                   <Icon name="code" size={13} className="text-accent" />
                   {tag}
@@ -2574,12 +2653,12 @@ export default function Hero() {
 
             <m.dl
               variants={fadeUp}
-              className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-border rounded-xl border border-border bg-surface/70 p-1"
+              className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-border rounded-lg border border-border bg-surface/70 p-1"
             >
               {[
-                { value: String(projects.length), label: "proyek unggulan" },
-                { value: String(certificates.length), label: "sertifikasi" },
-                { value: "4,6ms", label: "latensi pencarian" },
+                { value: "51", label: "tabel database" },
+                { value: "40+", label: "halaman" },
+                { value: "3,64", label: "IPK" },
               ].map((stat) => (
                 <div key={stat.label} className="px-3 py-3 text-center sm:px-4">
                   <dt className="text-lg font-bold text-text sm:text-xl">
@@ -2598,16 +2677,12 @@ export default function Hero() {
             className="flex justify-center lg:justify-end"
           >
             <div className="relative">
-              <div
-                className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent via-accent-2 to-accent-3 opacity-25 blur-2xl"
-                aria-hidden="true"
-              />
               <m.div
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{
-                  duration: reduceMotion ? 0 : 0.7,
-                  delay: reduceMotion ? 0 : 0.25,
+                  duration: reduceMotion ? 0 : 0.3,
+                  delay: reduceMotion ? 0 : 0.1,
                 }}
                 className="relative h-60 w-60 overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-lg sm:h-72 sm:w-72 lg:h-80 lg:w-80"
               >
@@ -2639,25 +2714,25 @@ import Icon from "./Icon";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 
 const navLinks = [
-  { href: "#tentang", label: "Tentang" },
-  { href: "#perjalanan", label: "Perjalanan" },
-  { href: "#keahlian", label: "Keahlian" },
+  { href: "#studi-kasus", label: "Studi Kasus" },
   { href: "#proyek", label: "Proyek" },
-  { href: "#sertifikat", label: "Sertifikat" },
+  { href: "#keahlian", label: "Keahlian" },
+  { href: "#tentang", label: "Tentang" },
+  { href: "#kontak", label: "Kontak" },
   {
     href: assetUrl("documents/cv-daffa-v8.pdf"),
     label: "CV",
     isExternal: true,
   },
-  { href: "#kontak", label: "Kontak" },
 ];
 
 const SECTION_IDS = [
   "hero",
+  "studi-kasus",
+  "proyek",
+  "keahlian",
   "tentang",
   "perjalanan",
-  "keahlian",
-  "proyek",
   "sertifikat",
   "kontak",
 ];
@@ -2851,7 +2926,7 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-border bg-bg/85 backdrop-blur-md"
+            ? "border-b border-border bg-bg/85"
             : "bg-transparent"
         }`}
       >
@@ -2954,7 +3029,7 @@ export default function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeInOut" }}
-            className="fixed inset-y-0 right-0 z-[60] flex w-72 max-w-[85vw] flex-col gap-2 border-l border-border bg-bg/95 p-6 pt-20 backdrop-blur-lg md:hidden"
+            className="fixed inset-y-0 right-0 z-[60] flex w-72 max-w-[85vw] flex-col gap-2 border-l border-border bg-bg/95 p-6 pt-20 md:hidden"
           >
             <button
               type="button"
@@ -3006,6 +3081,7 @@ import React, { useEffect } from 'react';
 import { LazyMotion, domAnimation } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import CaseStudy from './components/CaseStudy';
 import About from './components/About';
 import Journey from './components/Journey';
 import Skills from './components/Skills';
@@ -3051,10 +3127,11 @@ export default function App() {
         <Navbar />
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
+          <CaseStudy />
+          <Projects />
+          <Skills />
           <About />
           <Journey />
-          <Skills />
-          <Projects />
           <Certificates />
           <Contact />
         </main>
@@ -3090,10 +3167,10 @@ export default function App() {
     </script>
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0a0a0b" />
-    <title>Daffa Aria — Junior Backend Developer</title>
+    <title>Daffa Aria — Junior Full Stack Developer | Laravel & JavaScript</title>
     <meta
       name="description"
-      content="Portfolio Daffa Aria — Junior Backend Developer. Python, FastAPI, Laravel, AI automation. Berbasis di Cinere, Depok."
+      content="Portfolio Daffa Aria — Junior Full Stack Developer (Laravel & JavaScript). Pengembangan web full stack, SQL, dan magang junior. Berbasis di Jakarta Selatan, Depok, dan sekitarnya."
     />
     <meta name="author" content="Muhammad Daffa Aria Firmansyah" />
     <meta name="robots" content="index, follow" />
@@ -3111,10 +3188,10 @@ export default function App() {
     <!-- Open Graph / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Daffa Aria" />
-    <meta property="og:title" content="Daffa Aria — Junior Backend Developer" />
+    <meta property="og:title" content="Daffa Aria — Junior Full Stack Developer | Laravel & JavaScript" />
     <meta
       property="og:description"
-      content="Portfolio Daffa Aria — Junior Backend Developer. Python, FastAPI, Laravel, AI automation. Proyek nyata, sertifikasi, dan pengalaman kerja."
+      content="Portfolio Daffa Aria — Junior Full Stack Developer (Laravel & JavaScript). Pengembangan web full stack, SQL, dan magang junior. Proyek nyata, sertifikasi, dan pengalaman kerja."
     />
     <meta property="og:url" content="https://bule2365.github.io/my-web/" />
     <meta property="og:locale" content="id_ID" />
@@ -3124,14 +3201,14 @@ export default function App() {
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Daffa Aria — Junior Backend Developer" />
+    <meta property="og:image:alt" content="Daffa Aria — Junior Full Stack Developer | Laravel & JavaScript" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daffa Aria — Junior Backend Developer" />
+    <meta name="twitter:title" content="Daffa Aria — Junior Full Stack Developer | Laravel & JavaScript" />
     <meta
       name="twitter:description"
-      content="Portfolio Daffa Aria — Junior Backend Developer. Python, FastAPI, Laravel, AI automation."
+      content="Portfolio Daffa Aria — Junior Full Stack Developer (Laravel & JavaScript). Pengembangan web full stack, SQL, dan magang junior."
     />
     <meta
       name="twitter:image"
@@ -3144,8 +3221,8 @@ export default function App() {
         "@type": "Person",
         "name": "Muhammad Daffa Aria Firmansyah",
         "alternateName": "Daffa Aria",
-        "jobTitle": "Junior Backend Developer",
-        "description": "Junior Backend Developer yang fokus pada API, sistem backend, dan AI automation.",
+        "jobTitle": "Junior Full Stack Developer | Laravel & JavaScript",
+        "description": "Junior Full Stack Developer (Laravel & JavaScript) yang fokus pada pengembangan web full stack, basis data dan SQL, magang junior, dan kolaborasi hybrid di Jakarta Selatan, Depok, dan sekitarnya.",
         "url": "https://bule2365.github.io/my-web/",
         "image": "https://bule2365.github.io/my-web/assets/images/profile.webp",
         "email": "mailto:ariadaffa127@gmail.com",
@@ -3169,12 +3246,14 @@ export default function App() {
           }
         ],
         "knowsAbout": [
-          "Backend Development",
-          "Python",
-          "FastAPI",
+          "Full Stack Web Development",
           "Laravel",
-          "AI Automation",
-          "System Design"
+          "JavaScript",
+          "React",
+          "PostgreSQL",
+          "SQL",
+          "Next.js",
+          "Node.js"
         ]
       }
     </script>
@@ -3182,20 +3261,19 @@ export default function App() {
   <body>
     <noscript>
       <div style="max-width: 42rem; margin: 0 auto; padding: 2rem; font-family: system-ui, sans-serif; line-height: 1.6">
-        <h1>Daffa Aria — Junior Backend Developer</h1>
+        <h1>Daffa Aria — Junior Full Stack Developer | Laravel & JavaScript</h1>
         <p>
           Portfolio Daffa Aria, mahasiswa Teknik Informatika dan penerima Beasiswa Prestasi yang
-          berfokus pada backend development. Berpengalaman merancang RESTful API dan arsitektur
-          backend dengan Node.js, Next.js, Laravel, PostgreSQL, dan Docker, termasuk magang sebagai
-          Full Stack Developer di PT Prima Gemilang Futuristik.
+          berfokus pada pengembangan web full stack. Berpengalaman membangun sistem web dengan
+          Laravel, JavaScript, React, dan PostgreSQL, termasuk magang sebagai Full Stack Developer di
+          PT Prima Gemilang Futuristik.
         </p>
         <p>
           Proyek unggulan: AI Code Review Assistant dan Intelligent Search &amp; Recommendation
-          Engine. Tersedia sembilan sertifikat dari IBM SkillsBuild, Anthropic Courses, MySkill, dan
-          Microsoft.
+          Engine. Tersedia sertifikat dari Cyber Academy, MySkill, dan lainnya.
         </p>
         <p>
-          Email: <a href="mailto:ariadaffa127@gmail.com">ariadaffa127@gmail.com</a><br />
+          Email: <a href="mailto:ariadaffa127@gmail.com?subject=Ajakan%20Kerjasama%20Pengembangan%20Web%20Full%20Stack">ariadaffa127@gmail.com</a><br />
           GitHub: <a href="https://github.com/Bule2365">github.com/Bule2365</a><br />
           LinkedIn: <a href="https://linkedin.com/in/leaddaf">linkedin.com/in/leaddaf</a>
         </p>

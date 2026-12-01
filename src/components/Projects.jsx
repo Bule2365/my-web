@@ -73,7 +73,7 @@ export default function Projects() {
                           width="960"
                           height="540"
                           loading="lazy"
-                          className="h-full w-full object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                         />
                         <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white">
                           <Icon name="images" size={13} />

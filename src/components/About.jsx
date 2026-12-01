@@ -31,11 +31,12 @@ export default function About() {
                 aplikasi web dari antarmuka hingga basis data, dengan pendekatan: pahami masalah
                 dulu, baru tulis kode.
               </p>
-              <p className="mt-4 text-base text-text-secondary">
-                Saat ini saya aktif mengembangkan sistem web berbasis Laravel dan JavaScript, sambil
-                magang sebagai Full Stack Developer dan memperdalam pengujian E2E serta desain skema
-                basis data.
-              </p>
+                <p className="mt-4 text-base text-text-secondary">
+                  Mencari magang atau junior, hybrid di Jakarta Selatan, Depok, dan sekitarnya.
+                  Saat ini saya aktif mengembangkan sistem web berbasis Laravel dan JavaScript,
+                  sambil magang sebagai Full Stack Developer dan memperdalam pengujian E2E serta
+                  desain skema basis data.
+                </p>
 
               <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {highlights.map((item) => (
@@ -65,7 +66,7 @@ export default function About() {
               />
               <figcaption className="relative mt-4 flex items-center gap-2 text-xs text-text-tertiary">
                 <Icon name="map-pin" size={14} className="text-accent" />
-                Berbasis di Jakarta Selatan, Depok, dan sekitarnya — terbuka untuk kerja hybrid.
+                Berbasis di Cinere, Depok — terbuka untuk kerja hybrid.
               </figcaption>
             </figure>
           </ScrollReveal>

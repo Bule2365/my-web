@@ -36,8 +36,7 @@ export default function CaseStudy() {
           <div className="section__header">
             <h2 className="section__title">{cs.title}</h2>
             <p className="section__subtitle">
-              Magang membangun platform turnamen tenis: 51 tabel PostgreSQL dan 40+ halaman untuk
-              pemain, wasit, dan admin.
+              Studi kasus magang di PT Prima Gemilang Futuristik.
             </p>
           </div>
         </ScrollReveal>

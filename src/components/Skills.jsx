@@ -6,7 +6,7 @@ import { skills } from '../data';
 const primaryGroups = [
   { title: 'Bahasa', icon: 'code', items: skills.languages },
   { title: 'Backend & Database', icon: 'layers', items: skills.frameworks.concat(skills.databases) },
-  { title: 'Frontend', icon: 'layout', items: ['React', 'Tailwind CSS', 'HTML5', 'CSS3'] },
+  { title: 'Frontend', icon: 'code', items: ['React', 'Tailwind CSS', 'HTML5', 'CSS3'] },
 ];
 
 const supportGroups = [

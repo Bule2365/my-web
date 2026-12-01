@@ -38,9 +38,9 @@ const projects = [
     title: 'Intelligent Search & Recommendation Engine',
     desc: 'Search engine dan recommendation system e-commerce hybrid yang menggabungkan BM25, semantic search, dan collaborative filtering.',
     details: [
-      'Hybrid search atasi vocabulary mismatch',
+      'BM25 search atasi vocabulary mismatch',
       'Cold start fallback tanpa error atau hasil kosong',
-      '4 metode pencarian: BM25, semantic, collaborative filtering, dan rekomendasi',
+      '4 metode pencarian: keyword, BM25, semantic, dan hybrid',
     ],
     metric: { value: '4', label: 'metode pencarian' },
     github: 'https://github.com/Bule2365/intelligent-search-recommendation-engine',
@@ -68,10 +68,10 @@ const caseStudies = [
     problem: 'Relasi data tidak sinkron, kolom tidak lengkap, data tidak tampil, dan ranking ditulis manual.',
     decision: [
       'Usul migrasi Firebase ke Supabase (PostgreSQL) yang disetujui tim.',
-      'Usul pemindahan hosting Vercel ke Hostinger agar biaya lebih terkendali. (Hanya usulan.)',
+      'Usul pemindahan hosting Vercel ke Hostinger agar biaya lebih terkendali.',
     ],
     result: [
-      'Skema 51 tabel direkayasa ulang dan relasi diperbaiki.',
+      'Skema 51 tabel dirancang ulang dan relasi diperbaiki.',
       '40+ halaman untuk pemain, wasit, dan admin.',
       'ITS Ranking (match, win rate, poin, lose, medal) dari data database.',
       'Dashboard admin, pembayaran manual dengan unggah bukti, halaman wasit, dan live score publik.',
@@ -82,6 +82,46 @@ const caseStudies = [
 const certificates = [
   {
     id: 1,
+    title: 'Build an AI Agent',
+    issuer: 'IBM SkillsBuild',
+    date: '2026-07-15',
+    category: 'ai',
+    file: assetUrl('assets/certificates/BuildanAIAgent_Badge20260715-20-m898ux.pdf'),
+  },
+  {
+    id: 2,
+    title: 'Claude 101',
+    issuer: 'Anthropic Courses',
+    date: '2026-07',
+    category: 'ai',
+    file: assetUrl('assets/certificates/Certificate-of-completion-Claude-101.pdf'),
+  },
+  {
+    id: 3,
+    title: 'Intelligent by Design: Build an AI Agent',
+    issuer: 'IBM SkillsBuild',
+    date: '2026-07-15',
+    category: 'ai',
+    file: assetUrl('assets/certificates/Intelligent_by_Design_build_and_AI_agent.pdf'),
+  },
+  {
+    id: 4,
+    title: 'Introduction to Large Language Models',
+    issuer: 'IBM SkillsBuild',
+    date: '2026-07-14',
+    category: 'ai',
+    file: assetUrl('assets/certificates/Introduction_to_Large_Language_Models.pdf'),
+  },
+  {
+    id: 5,
+    title: 'Troubleshoot Your Code Using IBM Bob',
+    issuer: 'IBM SkillsBuild',
+    date: '2026-07-14',
+    category: 'ai',
+    file: assetUrl('assets/certificates/Lab_Troubleshoot_your_code_using_ibm_bob.pdf'),
+  },
+  {
+    id: 6,
     title: 'AI for Work Productivity',
     issuer: 'MySkill',
     date: '2026-06-12',
@@ -89,7 +129,7 @@ const certificates = [
     file: assetUrl('assets/certificates/Muhammad Daffa Aria Firmansyah E-Certificate SC AI for Work Productivity Juni 2026.pdf'),
   },
   {
-    id: 2,
+    id: 7,
     title: 'Introduction to Information Security',
     issuer: 'Cyber Academy (Cyber Army Indonesia)',
     date: '2026-06-17',
@@ -98,7 +138,7 @@ const certificates = [
     file: assetUrl('assets/certificates/Certificate-of-Completion-Introduction-to-Information-Security.pdf'),
   },
   {
-    id: 3,
+    id: 8,
     title: 'Microsoft Excel Basic',
     issuer: 'MySkill',
     date: '2026-06-03',
@@ -106,7 +146,7 @@ const certificates = [
     file: assetUrl('assets/certificates/muhammad-daffa-aria-firmansyah_microsoft-excel-basic.pdf'),
   },
   {
-    id: 4,
+    id: 9,
     title: 'Microsoft Word',
     issuer: 'MySkill',
     date: '2026-06-17',
@@ -126,7 +166,8 @@ const contactInfo = {
   email: 'ariadaffa127@gmail.com',
   phone: '+62 815-2365-1797',
   whatsapp: 'https://wa.me/6281523651797',
-  location: 'Jakarta Selatan, Depok, dan sekitarnya',
+  location: 'Cinere, Depok',
+  target: 'Mencari magang atau junior, hybrid di Jakarta Selatan, Depok, dan sekitarnya.',
   linkedin: 'https://linkedin.com/in/leaddaf',
   github: 'https://github.com/Bule2365',
 };

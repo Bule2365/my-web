@@ -67,8 +67,8 @@ export default function Hero() {
               variants={fadeUp}
               className="mt-5 max-w-xl text-lg text-text-secondary"
             >
-              Bangun aplikasi web yang tangguh dari front end hingga basis data —
-              antarmuka yang ramai, API yang cepat, dan kode yang mudah dirawat.
+              Magang membangun platform turnamen tenis: 51 tabel PostgreSQL dan 40+ halaman untuk
+              pemain, wasit, dan admin.
             </m.p>
 
             <m.div variants={fadeUp} className="mt-6 flex flex-wrap gap-2">

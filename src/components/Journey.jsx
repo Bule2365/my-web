@@ -67,6 +67,11 @@ export default function Journey() {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
             <ScrollReveal>
+              <h3 className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-text-tertiary">
+                <Icon name="graduation-cap" size={17} className="text-accent" /> Pendidikan
+              </h3>
+            </ScrollReveal>
+            <ScrollReveal>
               <ol className="relative flex flex-col gap-6 before:absolute before:bottom-0 before:left-[18px] before:top-0 before:w-px before:bg-border">
                 {education.map((item) => (
                   <TimelineItem
@@ -82,6 +87,11 @@ export default function Journey() {
           </div>
 
           <div>
+            <ScrollReveal>
+              <h3 className="mb-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-text-tertiary">
+                <Icon name="briefcase" size={17} className="text-accent" /> Pengalaman
+              </h3>
+            </ScrollReveal>
             <ScrollReveal>
               <ol className="relative flex flex-col gap-6 before:absolute before:bottom-0 before:left-[18px] before:top-0 before:w-px before:bg-border">
                 {experience.map((item) => (
